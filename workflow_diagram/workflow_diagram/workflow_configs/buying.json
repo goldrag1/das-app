@@ -1,0 +1,118 @@
+{
+  "title": "Buying",
+  "name": "Buying",
+  "items": [
+    {
+      "type": "Section Break",
+      "label": "Yêu cầu mua hàng",
+      "icon": "notepad-text",
+      "is_workflow_node": 1,
+      "workflow_connects_to": "[\"Yêu cầu báo giá\"]",
+      "workflow_color": "blue",
+      "workflow_group": "Đặt hàng"
+    },
+    {
+      "type": "Link",
+      "label": "Material Request",
+      "link_to": "Material Request",
+      "link_type": "DocType",
+      "child": 1
+    },
+    {
+      "type": "Section Break",
+      "label": "Yêu cầu báo giá",
+      "icon": "git-pull-request-arrow",
+      "is_workflow_node": 1,
+      "workflow_connects_to": "[\"Báo giá NCC\"]",
+      "workflow_color": "blue",
+      "workflow_group": "Đặt hàng"
+    },
+    {
+      "type": "Link",
+      "label": "Request for Quotation",
+      "link_to": "Request for Quotation",
+      "link_type": "DocType",
+      "child": 1
+    },
+    {
+      "type": "Section Break",
+      "label": "Báo giá NCC",
+      "icon": "book-open-text",
+      "is_workflow_node": 1,
+      "workflow_connects_to": "[\"Đơn mua hàng\"]",
+      "workflow_color": "blue",
+      "workflow_group": "Đặt hàng"
+    },
+    {
+      "type": "Link",
+      "label": "Supplier Quotation",
+      "link_to": "Supplier Quotation",
+      "link_type": "DocType",
+      "child": 1
+    },
+    {
+      "type": "Section Break",
+      "label": "Đơn mua hàng",
+      "icon": "receipt-text",
+      "is_workflow_node": 1,
+      "workflow_connects_to": "[\"Nhận hàng\", \"Hóa đơn mua\"]",
+      "workflow_color": "green",
+      "workflow_group": "Thực hiện"
+    },
+    {
+      "type": "Link",
+      "label": "Purchase Order",
+      "link_to": "Purchase Order",
+      "link_type": "DocType",
+      "child": 1
+    },
+    {
+      "type": "Section Break",
+      "label": "Nhận hàng",
+      "icon": "truck",
+      "is_workflow_node": 1,
+      "workflow_connects_to": "[\"Hóa đơn mua\"]",
+      "workflow_color": "green",
+      "workflow_group": "Thực hiện"
+    },
+    {
+      "type": "Link",
+      "label": "Purchase Receipt",
+      "link_to": "Purchase Receipt",
+      "link_type": "DocType",
+      "child": 1
+    },
+    {
+      "type": "Section Break",
+      "label": "Hóa đơn mua",
+      "icon": "liabilities",
+      "is_workflow_node": 1,
+      "workflow_connects_to": "[\"Thanh toán\"]",
+      "workflow_color": "orange",
+      "workflow_group": "Thanh toán"
+    },
+    {
+      "type": "Link",
+      "label": "Purchase Invoice",
+      "link_to": "Purchase Invoice",
+      "link_type": "DocType",
+      "child": 1
+    },
+    {
+      "type": "Section Break",
+      "label": "Thanh toán",
+      "icon": "money-coins-1",
+      "is_workflow_node": 1,
+      "workflow_connects_to": "[]",
+      "workflow_color": "orange",
+      "workflow_group": "Thanh toán"
+    },
+    {
+      "type": "Link",
+      "label": "Payment Entry",
+      "link_to": "Payment Entry",
+      "link_type": "DocType",
+      "child": 1
+    }
+  ]
+}

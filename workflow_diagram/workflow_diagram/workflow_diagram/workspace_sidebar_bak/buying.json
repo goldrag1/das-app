@@ -1,0 +1,86 @@
+{
+  "title": "Buying",
+  "name": "Buying",
+  "items": [
+    {
+      "type": "Section Break",
+      "label": "Yêu cầu mua hàng",
+      "icon": "notepad-text",
+      "is_workflow_node": 1,
+      "workflow_connects_to": "[\"Yêu cầu báo giá\"]",
+      "workflow_color": "blue",
+      "workflow_group": "Mua hàng"
+    },
+    {
+      "type": "Link",
+      "label": "Material Request",
+      "link_to": "Material Request",
+      "link_type": "DocType",
+      "child": 1
+    },
+    {
+      "type": "Section Break",
+      "label": "Yêu cầu báo giá",
+      "icon": "git-pull-request-arrow",
+      "is_workflow_node": 1,
+      "workflow_connects_to": "[\"Báo giá NCC\"]",
+      "workflow_color": "blue",
+      "workflow_group": "Mua hàng"
+    },
+    {
+      "type": "Link",
+      "label": "Request for Quotation",
+      "link_to": "Request for Quotation",
+      "link_type": "DocType",
+      "child": 1
+    },
+    {
+      "type": "Section Break",
+      "label": "Báo giá NCC",
+      "icon": "book-open-text",
+      "is_workflow_node": 1,
+      "workflow_connects_to": "[\"Đơn mua hàng\"]",
+      "workflow_color": "green",
+      "workflow_group": "Mua hàng"
+    },
+    {
+      "type": "Link",
+      "label": "Supplier Quotation",
+      "link_to": "Supplier Quotation",
+      "link_type": "DocType",
+      "child": 1
+    },
+    {
+      "type": "Section Break",
+      "label": "Đơn mua hàng",
+      "icon": "receipt-text",
+      "is_workflow_node": 1,
+      "workflow_connects_to": "[\"Hóa đơn mua\"]",
+      "workflow_color": "orange",
+      "workflow_group": "Mua hàng"
+    },
+    {
+      "type": "Link",
+      "label": "Purchase Order",
+      "link_to": "Purchase Order",
+      "link_type": "DocType",
+      "child": 1
+    },
+    {
+      "type": "Section Break",
+      "label": "Hóa đơn mua",
+      "icon": "liabilities",
+      "is_workflow_node": 1,
+      "workflow_connects_to": "[]",
+      "workflow_color": "red",
+      "workflow_group": "Mua hàng"
+    },
+    {
+      "type": "Link",
+      "label": "Purchase Invoice",
+      "link_to": "Purchase Invoice",
+      "link_type": "DocType",
+      "child": 1
+    }
+  ]
+}

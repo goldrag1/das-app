@@ -1,0 +1,211 @@
+/* Workflow Steps Panel — sidebar stepper */
+.wf-steps-panel {
+	padding: 16px;
+	border-bottom: 1px solid var(--border-color, #e5e7eb);
+}
+
+/* Individual step row */
+.wf-step {
+	display: flex;
+	gap: 12px;
+}
+
+/* Left column: circle + connecting line */
+.wf-step-indicator {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.wf-step-circle {
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.wf-step-line {
+	width: 2px;
+	flex: 1;
+	margin: 4px 0;
+	min-height: 16px;
+}
+
+/* Right column: label + meta */
+.wf-step-content {
+	flex: 1;
+	padding-bottom: 18px;
+	min-width: 0;
+}
+
+.wf-step:last-child .wf-step-content {
+	padding-bottom: 0;
+}
+
+.wf-step:last-child .wf-step-line {
+	display: none;
+}
+
+.wf-step-label {
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.4;
+}
+
+.wf-step-meta {
+	font-size: 11px;
+	margin-top: 3px;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.wf-step-avatar {
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 9px;
+	font-weight: 600;
+	flex-shrink: 0;
+}
+
+/* State: Completed */
+.wf-step--completed .wf-step-circle {
+	background: var(--green-500, #10b981);
+}
+
+.wf-step--completed .wf-step-line {
+	background: var(--green-500, #10b981);
+}
+
+.wf-step--completed .wf-step-label {
+	color: var(--text-color, #374151);
+}
+
+.wf-step--completed .wf-step-meta {
+	color: var(--text-muted, #9ca3af);
+}
+
+.wf-step--completed .wf-step-avatar {
+	background: var(--blue-50, #dbeafe);
+	color: var(--blue-600, #2563eb);
+}
+
+/* State: Current */
+.wf-step--current .wf-step-circle {
+	background: var(--blue-600, #2563eb);
+	box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.wf-step--current .wf-step-circle .wf-dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: white;
+}
+
+.wf-step--current .wf-step-line {
+	background: var(--border-color, #e5e7eb);
+}
+
+.wf-step--current .wf-step-content {
+	background: var(--blue-50, #eff6ff);
+	margin: -4px -8px;
+	padding: 6px 8px 14px 8px;
+	border-radius: 6px;
+	border-left: 3px solid var(--blue-600, #2563eb);
+}
+
+.wf-step--current .wf-step-label {
+	font-weight: 600;
+	color: var(--blue-600, #2563eb);
+}
+
+.wf-step--current .wf-step-meta {
+	color: var(--text-muted, #6b7280);
+}
+
+/* State: Pending */
+.wf-step--pending .wf-step-circle {
+	border: 2px solid var(--gray-300, #d1d5db);
+}
+
+.wf-step--pending .wf-step-line {
+	background: var(--border-color, #e5e7eb);
+}
+
+.wf-step--pending .wf-step-label {
+	color: var(--text-muted, #9ca3af);
+}
+
+/* State: Rejected */
+.wf-step--rejected .wf-step-circle {
+	background: var(--red-500, #ef4444);
+}
+
+.wf-step--rejected .wf-step-line {
+	background: var(--red-300, #fca5a5);
+}
+
+.wf-step--rejected .wf-step-label {
+	color: var(--red-600, #dc2626);
+}
+
+.wf-step--rejected .wf-step-meta {
+	color: var(--text-muted, #9ca3af);
+}
+
+/* Action buttons */
+.wf-step-actions {
+	display: flex;
+	gap: 6px;
+	margin-top: 8px;
+	flex-wrap: wrap;
+}
+
+.wf-step-actions .btn-wf-action {
+	padding: 4px 12px;
+	font-size: 11px;
+	font-weight: 500;
+	border-radius: 4px;
+	cursor: pointer;
+	border: none;
+	line-height: 1.5;
+}
+
+.wf-step-actions .btn-wf-approve {
+	background: var(--blue-600, #2563eb);
+	color: white;
+}
+
+.wf-step-actions .btn-wf-approve:hover {
+	background: var(--blue-700, #1d4ed8);
+}
+
+.wf-step-actions .btn-wf-reject {
+	background: white;
+	color: var(--red-600, #dc2626);
+	border: 1px solid var(--red-200, #fecaca);
+}
+
+.wf-step-actions .btn-wf-reject:hover {
+	background: var(--red-50, #fef2f2);
+}
+
+/* SVG icons inside circles */
+.wf-step-circle svg {
+	width: 12px;
+	height: 12px;
+}
+
+/* Dot inside current step circle */
+.wf-step--current .wf-step-circle .wf-dot {
+	width: 7px;
+	height: 7px;
+}

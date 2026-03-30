@@ -1,0 +1,75 @@
+{
+  "actions": [],
+  "creation": "2026-03-29 10:00:00",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "enabled",
+    "bot_token",
+    "column_break_main",
+    "default_chat_id",
+    "webhook_section",
+    "webhook_url",
+    "webhook_secret"
+  ],
+  "fields": [
+    {
+      "default": "0",
+      "fieldname": "enabled",
+      "fieldtype": "Check",
+      "label": "Enabled"
+    },
+    {
+      "fieldname": "bot_token",
+      "fieldtype": "Password",
+      "label": "Bot Token",
+      "reqd": 1
+    },
+    {
+      "fieldname": "column_break_main",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "default_chat_id",
+      "fieldtype": "Data",
+      "label": "Default Chat ID",
+      "description": "Default Telegram chat/group to send messages to"
+    },
+    {
+      "fieldname": "webhook_section",
+      "fieldtype": "Section Break",
+      "label": "Webhook",
+      "collapsible": 1
+    },
+    {
+      "fieldname": "webhook_url",
+      "fieldtype": "Data",
+      "label": "Webhook URL"
+    },
+    {
+      "fieldname": "webhook_secret",
+      "fieldtype": "Password",
+      "label": "Webhook Secret"
+    }
+  ],
+  "index_web_pages_for_search": 0,
+  "issingle": 1,
+  "links": [],
+  "modified": "2026-03-29 10:00:00",
+  "modified_by": "Administrator",
+  "module": "Telegram Integration",
+  "name": "Telegram Settings",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "read": 1,
+      "role": "System Manager",
+      "write": 1
+    }
+  ],
+  "sort_field": "creation",
+  "sort_order": "ASC",
+  "states": [],
+  "track_changes": 0
+}

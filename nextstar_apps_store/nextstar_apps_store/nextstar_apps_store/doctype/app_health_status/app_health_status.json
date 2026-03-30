@@ -1,0 +1,79 @@
+{
+  "actions": [],
+  "autoname": "field:app_name",
+  "creation": "2026-03-23 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "app_name",
+    "status",
+    "error_count_24h",
+    "scheduler_success_rate",
+    "last_checked",
+    "alert_sent"
+  ],
+  "fields": [
+    {
+      "fieldname": "app_name",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "App Name",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "default": "Green",
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Status",
+      "options": "Green\nYellow\nRed"
+    },
+    {
+      "default": "0",
+      "fieldname": "error_count_24h",
+      "fieldtype": "Int",
+      "in_list_view": 1,
+      "label": "Error Count (24h)"
+    },
+    {
+      "default": "100",
+      "fieldname": "scheduler_success_rate",
+      "fieldtype": "Float",
+      "in_list_view": 1,
+      "label": "Scheduler Success Rate"
+    },
+    {
+      "fieldname": "last_checked",
+      "fieldtype": "Datetime",
+      "label": "Last Checked",
+      "read_only": 1
+    },
+    {
+      "default": "0",
+      "fieldname": "alert_sent",
+      "fieldtype": "Check",
+      "label": "Alert Sent"
+    }
+  ],
+  "index_web_pages_for_search": 0,
+  "links": [],
+  "modified": "2026-03-23 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Nextstar Apps Store",
+  "name": "App Health Status",
+  "naming_rule": "By fieldname",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "read": 1,
+      "role": "System Manager",
+      "write": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "track_changes": 0
+}

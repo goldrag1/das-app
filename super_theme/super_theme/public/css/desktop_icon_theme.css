@@ -1,0 +1,172 @@
+/*
+ * Super Theme — Desktop Icon Overrides
+ *
+ * Targets Frappe v16 desktop page (the /app/home landing grid).
+ * Uses --st-* CSS variables set by Super Theme; falls back to Frappe defaults
+ * when Super Theme is not active.
+ *
+ * Key selectors (from frappe/desk/page/desktop/desktop.css):
+ *   .desktop-icon          — clickable <a> wrapper (126×127 px card)
+ *   .icon-container        — inner box holding the icon image/SVG
+ *   .icon-container:has(.icon) — SVG-based icons (have a gray background)
+ *   .app-icon              — inline-styled colored square with letter/icon
+ *   .icon-caption          — text area below the icon
+ *   .icon-title            — module label text
+ *   .folder-icon           — folder-type icon container
+ */
+
+/* ──────────────────────────────────────────────────────
+   1. Icon container — background & border
+   ────────────────────────────────────────────────────── */
+
+/* SVG-based icons: override the default gray background */
+.desktop-container .icon-container:has(.icon) {
+  background-color: var(--st-light-bg, var(--surface-gray-3));
+}
+
+/* Colored square icons (app-icon with inline bg):
+   Frappe sets background-color via inline style, so !important is required. */
+.desktop-container .app-icon:not(img) {
+  background-color: var(--st-primary, var(--primary)) !important;
+  border-radius: var(--st-border-radius, 12px) !important;
+}
+
+/* Desktop icon images: recolor to match theme using CSS filter.
+   --st-icon-filter is computed in theme_utils.py from the primary color.
+   This converts any icon color (red, blue, etc.) to the theme primary. */
+.desktop-container img.app-icon {
+  filter: var(--st-icon-filter, none);
+}
+
+/* ERPNext-style rounded-square icons with white foreground:
+   Override the background fill via filter on the container image */
+.desktop-container .icon-container:has(img.app-icon) {
+  border-radius: var(--st-border-radius, 16px);
+  overflow: hidden;
+}
+
+.desktop-container .icon-container:has(.app-icon:not(img)) {
+  border-radius: var(--st-border-radius, 16px);
+}
+
+/* All icon containers: themed border radius */
+.desktop-container .icon-container {
+  border-radius: var(--st-border-radius, 16px);
+  border: 1px solid var(--st-border, transparent);
+}
+
+/* ──────────────────────────────────────────────────────
+   2. Icon SVG/font color
+   ────────────────────────────────────────────────────── */
+
+/* SVG icons inside the container */
+.desktop-container .icon-container .icon {
+  color: var(--st-primary, var(--text-color));
+}
+
+/* Font-awesome / octicon icons */
+.desktop-container .icon-container i[class] {
+  color: var(--st-primary, inherit);
+}
+
+/* Letter-based icons (.inner span inside .app-icon) */
+.desktop-container .app-icon .inner {
+  color: #fff; /* keep white on colored backgrounds */
+}
+
+/* ──────────────────────────────────────────────────────
+   3. Icon caption / title text
+   ────────────────────────────────────────────────────── */
+
+.desktop-container .icon-title {
+  color: var(--st-text, var(--text-color));
+}
+
+.desktop-container .icon-subtitle {
+  color: var(--st-muted-text, var(--ink-gray-5));
+}
+
+/* ──────────────────────────────────────────────────────
+   4. Hover effects
+   ────────────────────────────────────────────────────── */
+
+/* Subtle background highlight on the whole desktop-icon card */
+.desktop-container .desktop-icon:hover {
+  background-color: var(--st-light-bg, var(--bg-light-gray, transparent));
+  border-radius: 20px;
+}
+
+/* Scale + accent shadow on the icon container */
+.desktop-container .icon-container:hover {
+  transform: scale(1.05);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+  box-shadow: 0 2px 8px
+    color-mix(in srgb, var(--st-accent, var(--primary)) 25%, transparent);
+}
+
+/* Accent color underline on hovered title */
+.desktop-container .desktop-icon:hover .icon-title {
+  color: var(--st-primary, var(--primary));
+}
+
+/* ──────────────────────────────────────────────────────
+   5. Folder icons
+   ────────────────────────────────────────────────────── */
+
+.desktop-container .folder-icon {
+  background-color: var(
+    --st-light-bg,
+    var(--folder-icon-background-color)
+  ) !important;
+  border: 1px solid var(--st-border, transparent);
+}
+
+/* ──────────────────────────────────────────────────────
+   6. Page indicators (dot pagination below icons)
+   ────────────────────────────────────────────────────── */
+
+.page-indicator.active-page {
+  background: var(--st-primary, black) !important;
+}
+
+.page-indicator {
+  background: var(--st-border, var(--gray-300));
+}
+
+/* ──────────────────────────────────────────────────────
+   7. Desktop search bar theming
+   ────────────────────────────────────────────────────── */
+
+.desktop-navbar-modal-search {
+  background-color: var(--st-light-bg, var(--control-bg));
+}
+
+.desktop-navbar-modal-search:hover {
+  outline-color: var(--st-border, var(--surface-gray-3));
+}
+
+/* ──────────────────────────────────────────────────────
+   8. Edit mode dashed border
+   ────────────────────────────────────────────────────── */
+
+.desktop-icon.desktop-edit-mode {
+  border-color: var(--st-border, var(--outline-gray-2));
+}
+
+/* ──────────────────────────────────────────────────────
+   9. Dark mode adjustments
+   ────────────────────────────────────────────────────── */
+
+[data-theme="dark"] .desktop-container .icon-container:has(.icon) {
+  background-color: var(--st-light-bg, #2b2b2b);
+}
+
+[data-theme="dark"] .desktop-container .folder-icon {
+  background-color: var(--st-light-bg, #2b2b2b) !important;
+}
+
+[data-theme="dark"] .desktop-container .icon-container .icon {
+  color: var(--st-accent, var(--text-color));
+}

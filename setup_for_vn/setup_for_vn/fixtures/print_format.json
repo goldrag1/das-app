@@ -1,0 +1,13 @@
+[
+    {
+        "align_labels_right": 0,
+        "default_print_language": "vi",
+        "docstatus": 0,
+        "doctype": "Print Format",
+        "html": "<h2>H\u00f3a \u0111\u01a1n GTGT</h2>\n<p>M\u1eab S\u1ed1: ...</p>\n{{ content }}",
+        "module": "localize_vn",
+        "name": "VAT Invoice (VN)",
+        "print_format_type": "Jinja",
+        "standard": "Yes"
+    }
+]

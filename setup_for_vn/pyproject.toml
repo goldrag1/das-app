@@ -1,0 +1,25 @@
+[project]
+name = "setup_for_vn"
+version = "1.0.0"
+description = "Setup for Vietnam SaaS"
+readme = "README.md"
+authors = [
+    { name = "Frappe Technologies Pvt. Ltd.", email = "hello@frappe.io"}
+]
+license = { file = "LICENSE" }
+classifiers = [
+    "Framework :: Frappe",
+    "Programming Language :: Python :: 3.10",
+]
+dependencies = []
+dynamic = []
+
+[project.urls]
+Home = "https://github.com/frappe/setup_for_vn"
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.flit.module]
+name = "setup_for_vn"

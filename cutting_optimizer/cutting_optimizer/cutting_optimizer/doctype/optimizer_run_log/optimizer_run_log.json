@@ -1,0 +1,85 @@
+{
+  "actions": [],
+  "autoname": "OPT-RUN-.#####",
+  "creation": "2026-03-29 10:00:00",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "demand_count",
+    "coil_count",
+    "suggestion_count",
+    "column_break_metrics",
+    "total_utilization_pct",
+    "status",
+    "section_error",
+    "error"
+  ],
+  "fields": [
+    {
+      "fieldname": "demand_count",
+      "fieldtype": "Int",
+      "label": "Demand Count",
+      "read_only": 1
+    },
+    {
+      "fieldname": "coil_count",
+      "fieldtype": "Int",
+      "label": "Coil Count",
+      "read_only": 1
+    },
+    {
+      "fieldname": "suggestion_count",
+      "fieldtype": "Int",
+      "label": "Suggestion Count",
+      "read_only": 1
+    },
+    {
+      "fieldname": "column_break_metrics",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "total_utilization_pct",
+      "fieldtype": "Float",
+      "label": "Avg Utilization %",
+      "read_only": 1
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "label": "Status",
+      "options": "\nSuccess\nError\nNo Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "section_error",
+      "fieldtype": "Section Break",
+      "label": "Error Details",
+      "collapsible": 1
+    },
+    {
+      "fieldname": "error",
+      "fieldtype": "Small Text",
+      "label": "Error",
+      "read_only": 1
+    }
+  ],
+  "links": [],
+  "modified": "2026-03-29 10:00:00",
+  "modified_by": "Administrator",
+  "module": "Cutting Optimizer",
+  "name": "Optimizer Run Log",
+  "naming_rule": "Expression (old style)",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "read": 1,
+      "role": "System Manager",
+      "write": 1
+    }
+  ],
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 0
+}

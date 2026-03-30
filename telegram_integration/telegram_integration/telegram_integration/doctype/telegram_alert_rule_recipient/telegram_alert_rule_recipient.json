@@ -1,0 +1,30 @@
+{
+  "actions": [],
+  "creation": "2026-03-29 10:00:00",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": ["user", "chat_id"],
+  "fields": [
+    {
+      "fieldname": "user",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "User",
+      "options": "User"
+    },
+    {
+      "fieldname": "chat_id",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Chat ID",
+      "description": "Override chat ID for this user (optional)"
+    }
+  ],
+  "istable": 1,
+  "module": "Telegram Integration",
+  "name": "Telegram Alert Rule Recipient",
+  "owner": "Administrator",
+  "permissions": [],
+  "sort_field": "creation",
+  "sort_order": "ASC"
+}

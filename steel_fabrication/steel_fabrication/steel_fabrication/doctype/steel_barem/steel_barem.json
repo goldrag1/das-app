@@ -1,0 +1,85 @@
+{
+  "actions": [],
+  "autoname": "format:{steel_type}-{manufacturer}",
+  "creation": "2026-03-27 10:00:00",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "steel_type",
+    "manufacturer",
+    "column_break_main",
+    "density",
+    "notes_section",
+    "notes"
+  ],
+  "fields": [
+    {
+      "fieldname": "steel_type",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Steel Type",
+      "reqd": 1,
+      "description": "e.g. HRC, GI, PPGI, CRC"
+    },
+    {
+      "fieldname": "manufacturer",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Manufacturer",
+      "description": "e.g. Hoa Phat, Formosa"
+    },
+    {
+      "fieldname": "column_break_main",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "density",
+      "fieldtype": "Float",
+      "in_list_view": 1,
+      "label": "Density (kg/m\u00b2/mm)",
+      "reqd": 1,
+      "description": "e.g. 7.85 for carbon steel"
+    },
+    {
+      "fieldname": "notes_section",
+      "fieldtype": "Section Break",
+      "label": "Notes"
+    },
+    {
+      "fieldname": "notes",
+      "fieldtype": "Small Text",
+      "label": "Notes"
+    }
+  ],
+  "issingle": 0,
+  "links": [],
+  "modified": "2026-03-27 10:00:00",
+  "modified_by": "Administrator",
+  "module": "Steel Fabrication",
+  "name": "Steel Barem",
+  "naming_rule": "Expression",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "read": 1,
+      "role": "System Manager",
+      "write": 1
+    },
+    {
+      "create": 1,
+      "read": 1,
+      "role": "Stock Manager",
+      "write": 1
+    },
+    {
+      "read": 1,
+      "role": "Stock User"
+    }
+  ],
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1
+}

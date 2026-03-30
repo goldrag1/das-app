@@ -1,0 +1,116 @@
+{
+  "title": "Manufacturing",
+  "name": "Manufacturing",
+  "items": [
+    {
+      "type": "Section Break",
+      "label": "Kế hoạch sản xuất",
+      "icon": "getting-started",
+      "is_workflow_node": 1,
+      "workflow_connects_to": "[\"Định mức NVL (BOM)\"]",
+      "workflow_color": "blue",
+      "workflow_group": "Lập kế hoạch"
+    },
+    {
+      "type": "Link",
+      "label": "Production Plan",
+      "link_to": "Production Plan",
+      "link_type": "DocType",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "Sales Forecast",
+      "link_to": "Sales Forecast",
+      "link_type": "DocType",
+      "child": 1
+    },
+    {
+      "type": "Section Break",
+      "label": "Định mức NVL (BOM)",
+      "icon": "list-tree",
+      "is_workflow_node": 1,
+      "workflow_connects_to": "[\"Lệnh sản xuất\"]",
+      "workflow_color": "blue",
+      "workflow_group": "Lập kế hoạch"
+    },
+    {
+      "type": "Link",
+      "label": "BOM",
+      "link_to": "BOM",
+      "link_type": "DocType",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "BOM Creator",
+      "link_to": "BOM Creator",
+      "link_type": "DocType",
+      "child": 1
+    },
+    {
+      "type": "Section Break",
+      "label": "Lệnh sản xuất",
+      "icon": "factory",
+      "is_workflow_node": 1,
+      "workflow_connects_to": "[\"Xuất NVL\", \"Phiếu công việc\"]",
+      "workflow_color": "green",
+      "workflow_group": "Sản xuất"
+    },
+    {
+      "type": "Link",
+      "label": "Work Order",
+      "link_to": "Work Order",
+      "link_type": "DocType",
+      "child": 1
+    },
+    {
+      "type": "Section Break",
+      "label": "Xuất NVL",
+      "icon": "stock",
+      "is_workflow_node": 1,
+      "workflow_connects_to": "[\"Phiếu công việc\"]",
+      "workflow_color": "green",
+      "workflow_group": "Sản xuất"
+    },
+    {
+      "type": "Link",
+      "label": "Stock Entry (Material Transfer)",
+      "link_to": "Stock Entry",
+      "link_type": "DocType",
+      "child": 1
+    },
+    {
+      "type": "Section Break",
+      "label": "Phiếu công việc",
+      "icon": "person-standing",
+      "is_workflow_node": 1,
+      "workflow_connects_to": "[\"Nhập thành phẩm\"]",
+      "workflow_color": "orange",
+      "workflow_group": "Hoàn thành"
+    },
+    {
+      "type": "Link",
+      "label": "Job Card",
+      "link_to": "Job Card",
+      "link_type": "DocType",
+      "child": 1
+    },
+    {
+      "type": "Section Break",
+      "label": "Nhập thành phẩm",
+      "icon": "check-circle",
+      "is_workflow_node": 1,
+      "workflow_connects_to": "[]",
+      "workflow_color": "orange",
+      "workflow_group": "Hoàn thành"
+    },
+    {
+      "type": "Link",
+      "label": "Stock Entry (Manufacture)",
+      "link_to": "Stock Entry",
+      "link_type": "DocType",
+      "child": 1
+    }
+  ]
+}

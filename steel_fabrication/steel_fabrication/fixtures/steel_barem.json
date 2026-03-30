@@ -1,0 +1,72 @@
+[
+ {
+  "density": 7.85,
+  "docstatus": 0,
+  "doctype": "Steel Barem",
+  "manufacturer": "Hoa Phat",
+  "modified": "2026-03-29 22:39:04.799209",
+  "name": "HRC-Hoa Phat",
+  "notes": null,
+  "steel_type": "HRC"
+ },
+ {
+  "density": 7.85,
+  "docstatus": 0,
+  "doctype": "Steel Barem",
+  "manufacturer": "Hoa Phat",
+  "modified": "2026-03-29 22:39:04.806973",
+  "name": "CRC-Hoa Phat",
+  "notes": null,
+  "steel_type": "CRC"
+ },
+ {
+  "density": 7.85,
+  "docstatus": 0,
+  "doctype": "Steel Barem",
+  "manufacturer": "Hoa Phat",
+  "modified": "2026-03-29 22:39:04.811182",
+  "name": "GI-Hoa Phat",
+  "notes": null,
+  "steel_type": "GI"
+ },
+ {
+  "density": 7.85,
+  "docstatus": 0,
+  "doctype": "Steel Barem",
+  "manufacturer": "Hoa Phat",
+  "modified": "2026-03-29 22:39:04.819089",
+  "name": "PPGI-Hoa Phat",
+  "notes": null,
+  "steel_type": "PPGI"
+ },
+ {
+  "density": 7.85,
+  "docstatus": 0,
+  "doctype": "Steel Barem",
+  "manufacturer": "Formosa",
+  "modified": "2026-03-29 22:39:04.827306",
+  "name": "HRC-Formosa",
+  "notes": null,
+  "steel_type": "HRC"
+ },
+ {
+  "density": 7.85,
+  "docstatus": 0,
+  "doctype": "Steel Barem",
+  "manufacturer": "Formosa",
+  "modified": "2026-03-29 22:39:04.839250",
+  "name": "CRC-Formosa",
+  "notes": null,
+  "steel_type": "CRC"
+ },
+ {
+  "density": 7.85,
+  "docstatus": 0,
+  "doctype": "Steel Barem",
+  "manufacturer": "Formosa",
+  "modified": "2026-03-29 22:39:04.847612",
+  "name": "GI-Formosa",
+  "notes": null,
+  "steel_type": "GI"
+ }
+]

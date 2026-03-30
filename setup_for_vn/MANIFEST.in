@@ -1,0 +1,18 @@
+include MANIFEST.in
+include requirements.txt
+include *.json
+include *.md
+include *.py
+include *.txt
+recursive-include setup_for_vn *.css
+recursive-include setup_for_vn *.csv
+recursive-include setup_for_vn *.html
+recursive-include setup_for_vn *.ico
+recursive-include setup_for_vn *.js
+recursive-include setup_for_vn *.json
+recursive-include setup_for_vn *.md
+recursive-include setup_for_vn *.png
+recursive-include setup_for_vn *.py
+recursive-include setup_for_vn *.svg
+recursive-include setup_for_vn *.txt
+recursive-exclude setup_for_vn *.pyc

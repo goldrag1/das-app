@@ -1,0 +1,326 @@
+{
+  "country": "Vietnam",
+  "name": "Vietnam Chart of Accounts (TT99/2025)",
+  "tree": {
+    "Tài sản (Assets)": {
+      "is_group": 1,
+      "root_type": "Asset",
+      "Tài sản ngắn hạn": {
+        "is_group": 1,
+        "111 - Tiền mặt": {
+          "account_type": "Cash",
+          "is_group": 0
+        },
+        "112 - Tiền gửi ngân hàng": {
+          "account_type": "Bank",
+          "is_group": 0
+        },
+        "113 - Tiền đang chuyển": {
+          "account_type": "Cash",
+          "is_group": 0
+        },
+        "121 - Chứng khoán kinh doanh": {
+          "account_type": "Stock",
+          "is_group": 0
+        },
+        "128 - Đầu tư nắm giữ đến ngày đáo hạn": {
+          "is_group": 1,
+          "1281 - Tiền gửi có kỳ hạn": {},
+          "1282 - Trái phiếu": {},
+          "1283 - Cho vay": {},
+          "1288 - Các khoản đầu tư khác": {}
+        },
+        "131 - Phải thu của khách hàng": {
+          "account_type": "Receivable",
+          "is_group": 0
+        },
+        "133 - Thuế GTGT được khấu trừ": {
+          "account_type": "Tax",
+          "is_group": 1,
+          "1331 - Thuế GTGT được khấu trừ của hàng hóa, dịch vụ": {
+            "account_type": "Tax"
+          },
+          "1332 - Thuế GTGT được khấu trừ của TSCĐ": { "account_type": "Tax" }
+        },
+        "136 - Phải thu nội bộ": {
+          "is_group": 1,
+          "1361 - Vốn kinh doanh ở đơn vị trực thuộc": {},
+          "1362 - Phải thu nội bộ về chênh lệch tỷ giá": {},
+          "1363 - Phải thu nội bộ về chi phí đi vay vốn hóa": {},
+          "1368 - Phải thu nội bộ khác": {}
+        },
+        "138 - Phải thu khác": {
+          "is_group": 1,
+          "1381 - Tài sản thiếu chờ xử lý": {},
+          "1383 - Thuế TTĐB của hàng nhập khẩu": {
+            "account_type": "Tax"
+          },
+          "1388 - Phải thu khác": {}
+        },
+        "141 - Tạm ứng": {},
+        "151 - Hàng mua đang đi đường": {
+          "account_type": "Stock"
+        },
+        "152 - Nguyên liệu, vật liệu": {
+          "account_type": "Stock"
+        },
+        "153 - Công cụ, dụng cụ": {
+          "account_type": "Stock"
+        },
+        "154 - Chi phí sản xuất, kinh doanh dở dang": {
+          "account_type": "Capital Work in Progress"
+        },
+        "155 - Sản phẩm": {
+          "account_type": "Stock"
+        },
+        "156 - Hàng hóa": {
+          "account_type": "Stock"
+        },
+        "157 - Hàng gửi đi bán": {
+          "account_type": "Stock"
+        },
+        "158 - Nguyên liệu, vật tư tại kho bảo thuế": {
+          "account_type": "Stock"
+        },
+        "171 - Giao dịch mua, bán lại trái phiếu chính phủ": {}
+      },
+      "Tài sản dài hạn": {
+        "is_group": 1,
+        "211 - Tài sản cố định hữu hình": {
+          "account_type": "Fixed Asset"
+        },
+        "212 - Tài sản cố định thuê tài chính": {
+          "account_type": "Fixed Asset"
+        },
+        "213 - Tài sản cố định vô hình": {
+          "account_type": "Fixed Asset"
+        },
+        "214 - Hao mòn tài sản cố định": {
+          "account_type": "Accumulated Depreciation",
+          "is_group": 1,
+          "2141 - Hao mòn TSCĐ hữu hình": {},
+          "2142 - Hao mòn TSCĐ thuê tài chính": {},
+          "2143 - Hao mòn TSCĐ vô hình": {},
+          "2147 - Hao mòn BĐSĐT": {}
+        },
+        "215 - Tài sản sinh học": {
+          "is_group": 1,
+          "2151 - Súc vật nuôi cho sản phẩm định kỳ": {},
+          "2152 - Súc vật nuôi lấy sản phẩm một lần": {},
+          "2153 - Cây trồng theo mùa vụ hoặc lấy sản phẩm 1 lần": {}
+        },
+        "217 - Bất động sản đầu tư": {
+          "account_type": "Fixed Asset"
+        },
+        "221 - Đầu tư vào công ty con": {},
+        "222 - Đầu tư vào công ty liên doanh, liên kết": {},
+        "228 - Đầu tư khác": {
+          "is_group": 1,
+          "2281 - Đầu tư góp vốn vào đơn vị khác": {},
+          "2288 - Đầu tư khác": {}
+        },
+        "229 - Dự phòng tổn thất tài sản": {
+          "is_group": 1,
+          "2291 - Dự phòng giảm giá chứng khoán kinh doanh": {},
+          "2292 - Dự phòng tổn thất đầu tư vào đơn vị khác": {},
+          "2293 - Dự phòng phải thu khó đòi": {},
+          "2294 - Dự phòng giảm giá hàng tồn kho": {},
+          "2295 - Dự phòng tổn thất tài sản sinh học": {}
+        },
+        "241 - Xây dựng cơ bản dở dang": {
+          "account_type": "Capital Work in Progress",
+          "is_group": 1,
+          "2411 - Mua sắm TSCĐ": {},
+          "2412 - Xây dựng cơ bản": {},
+          "2413 - Sửa chữa lớn TSCĐ": {}
+        },
+        "242 - Chi phí chờ phân bổ": {},
+        "243 - Tài sản thuế thu nhập hoãn lại": {},
+        "244 - Ký quỹ, ký cược": {}
+      }
+    },
+    "Nợ phải trả (Liabilities)": {
+      "is_group": 1,
+      "root_type": "Liability",
+      "Nợ ngắn hạn và dài hạn": {
+        "is_group": 1,
+        "331 - Phải trả cho người bán": {
+          "account_type": "Payable"
+        },
+        "332 - Phải trả cổ tức, lợi nhuận": {},
+        "333 - Thuế và các khoản phải nộp Nhà nước": {
+          "account_type": "Tax",
+          "is_group": 1,
+          "3331 - Thuế giá trị gia tăng phải nộp": {
+            "is_group": 1,
+            "33311 - Thuế GTGT đầu ra": { "account_type": "Tax" },
+            "33312 - Thuế GTGT hàng nhập khẩu": { "account_type": "Tax" }
+          },
+          "3332 - Thuế tiêu thụ đặc biệt": {},
+          "3333 - Thuế xuất, nhập khẩu": {},
+          "3334 - Thuế thu nhập doanh nghiệp": {},
+          "3335 - Thuế thu nhập cá nhân": {},
+          "3336 - Thuế tài nguyên": {},
+          "3337 - Thuế nhà đất, tiền thuê đất": {},
+          "3338 - Thuế bảo vệ môi trường và các loại thuế khác": {},
+          "3339 - Phí, lệ phí và các khoản phải nộp khác": {}
+        },
+        "334 - Phải trả người lao động": {},
+        "335 - Chi phí phải trả": {},
+        "336 - Phải trả nội bộ": {
+          "is_group": 1,
+          "3361 - Phải trả nội bộ về vốn kinh doanh": {},
+          "3368 - Phải trả nội bộ khác": {}
+        },
+        "337 - Thanh toán theo tiến độ hợp đồng xây dựng": {},
+        "338 - Phải trả, phải nộp khác": {
+          "is_group": 1,
+          "3381 - Tài sản thừa chờ giải quyết": {},
+          "3382 - Kinh phí công đoàn": {},
+          "3383 - Bảo hiểm xã hội": {},
+          "3384 - Bảo hiểm y tế": {},
+          "3386 - Bảo hiểm thất nghiệp": {},
+          "3387 - Doanh thu chờ phân bổ": {},
+          "3388 - Phải trả, phải nộp khác": {}
+        },
+        "341 - Vay và nợ thuê tài chính": {
+          "is_group": 1,
+          "3411 - Các khoản đi vay": {},
+          "3412 - Nợ thuê tài chính": {}
+        },
+        "343 - Trái phiếu phát hành": {
+          "is_group": 1,
+          "3431 - Trái phiếu thường": {},
+          "3432 - Trái phiếu chuyển đổi": {}
+        },
+        "344 - Nhận ký quỹ, ký cược": {},
+        "347 - Thuế thu nhập hoãn lại phải trả": {},
+        "352 - Dự phòng phải trả": {
+          "is_group": 1,
+          "3521 - Dự phòng bảo hành sản phẩm, hàng hóa": {},
+          "3522 - Dự phòng bảo hành công trình xây dựng": {},
+          "3523 - Dự phòng tái cơ cấu doanh nghiệp": {},
+          "3524 - Dự phòng phải trả khác": {}
+        },
+        "353 - Quỹ khen thưởng, phúc lợi": {
+          "is_group": 1,
+          "3531 - Quỹ khen thưởng": {},
+          "3532 - Quỹ phúc lợi": {},
+          "3534 - Quỹ thưởng ban quản lý điều hành công ty": {}
+        },
+        "356 - Quỹ phát triển khoa học và công nghệ": {
+          "is_group": 1,
+          "3561 - Quỹ phát triển khoa học và công nghệ": {},
+          "3562 - Quỹ PTKH&CN đã hình thành tài sản": {}
+        },
+        "357 - Quỹ bình ổn giá": {}
+      }
+    },
+    "Vốn chủ sở hữu (Equity)": {
+      "is_group": 1,
+      "root_type": "Equity",
+      "411 - Vốn đầu tư của chủ sở hữu": {
+        "account_type": "Equity",
+        "is_group": 1,
+        "4111 - Vốn góp của chủ sở hữu": {},
+        "4112 - Thặng dư vốn": {},
+        "4113 - Quyền chọn chuyển đổi trái phiếu": {},
+        "4118 - Vốn khác": {}
+      },
+      "412 - Chênh lệch đánh giá lại tài sản": {
+        "account_type": "Equity"
+      },
+      "413 - Chênh lệch tỷ giá hối đoái": {
+        "account_type": "Equity"
+      },
+      "414 - Quỹ đầu tư phát triển": {
+        "account_type": "Equity"
+      },
+      "418 - Các quỹ khác thuộc vốn chủ sở hữu": {
+        "account_type": "Equity"
+      },
+      "419 - Cổ phiếu mua lại của chính mình": {
+        "account_type": "Equity"
+      },
+      "421 - Lợi nhuận sau thuế chưa phân phối": {
+        "account_type": "Equity",
+        "is_group": 1,
+        "4211 - LNST chưa phân phối lũy kế đến cuối năm trước": {},
+        "4212 - LNST chưa phân phối năm nay": {}
+      }
+    },
+    "Doanh thu (Income)": {
+      "is_group": 1,
+      "root_type": "Income",
+      "511 - Doanh thu bán hàng và cung cấp dịch vụ": {
+        "account_type": "Income Account",
+        "is_group": 0
+      },
+      "515 - Doanh thu hoạt động tài chính": {
+        "account_type": "Income Account",
+        "is_group": 0
+      },
+      "521 - Các khoản giảm trừ doanh thu": {
+        "is_group": 0
+      },
+      "711 - Thu nhập khác": {
+        "account_type": "Income Account",
+        "is_group": 0
+      }
+    },
+    "Chi phí (Expenses)": {
+      "is_group": 1,
+      "root_type": "Expense",
+      "621 - Chi phí nguyên liệu, vật liệu trực tiếp": {
+        "account_type": "Expense Account"
+      },
+      "622 - Chi phí nhân công trực tiếp": {
+        "account_type": "Expense Account"
+      },
+      "623 - Chi phí sử dụng máy thi công": {
+        "is_group": 1
+      },
+      "627 - Chi phí sản xuất chung": {
+        "is_group": 1
+      },
+      "632 - Giá vốn hàng bán": {
+        "account_type": "Cost of Goods Sold"
+      },
+      "635 - Chi phí tài chính": {
+        "account_type": "Expense Account"
+      },
+      "641 - Chi phí bán hàng": {
+        "account_type": "Expense Account"
+      },
+      "642 - Chi phí quản lý doanh nghiệp": {
+        "account_type": "Expense Account"
+      },
+      "811 - Chi phí khác": {
+        "account_type": "Expense Account"
+      },
+      "821 - Chi phí thuế thu nhập doanh nghiệp": {
+        "is_group": 1,
+        "8211 - Chi phí thuế TNDN hiện hành": {
+          "is_group": 1,
+          "82111 - Chi phí thuế TNDN hiện hành (Luật thuế TNDN)": {
+            "account_type": "Tax"
+          },
+          "82112 - Chi phí thuế TNDN bổ sung (Thuế tối thiểu toàn cầu)": {
+            "account_type": "Tax"
+          }
+        },
+        "8212 - Chi phí thuế TNDN hoãn lại": {
+          "account_type": "Tax"
+        }
+      }
+    },
+    "Xác định kết quả kinh doanh": {
+      "is_group": 1,
+      "root_type": "Liability",
+      "911 - Xác định kết quả kinh doanh": {
+        "account_type": "Temporary",
+        "is_group": 0
+      }
+    }
+  }
+}

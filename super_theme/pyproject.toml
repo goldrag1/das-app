@@ -1,0 +1,17 @@
+[project]
+name = "super_theme"
+authors = [
+    { name = "DCNet", email = "info@dcnet.vn"}
+]
+description = "Desk theming system with nation-inspired presets for ERPNext"
+requires-python = ">=3.10"
+readme = "README.md"
+dynamic = ["version"]
+license = {text = "MIT"}
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.flit.module]
+name = "super_theme"

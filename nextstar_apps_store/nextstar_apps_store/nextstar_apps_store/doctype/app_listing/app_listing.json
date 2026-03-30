@@ -1,0 +1,137 @@
+{
+  "actions": [],
+  "autoname": "field:app_name",
+  "creation": "2026-03-22 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "app_name",
+    "title",
+    "description",
+    "category",
+    "developer_name",
+    "developer_url",
+    "trust_tier",
+    "latest_version",
+    "github_url",
+    "license",
+    "frappe_compat",
+    "icon_url",
+    "rating",
+    "install_count",
+    "last_updated",
+    "safety_labels"
+  ],
+  "fields": [
+    {
+      "fieldname": "app_name",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "App Name",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "title",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Title",
+      "reqd": 1
+    },
+    {
+      "fieldname": "description",
+      "fieldtype": "Small Text",
+      "label": "Description"
+    },
+    {
+      "fieldname": "category",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Category"
+    },
+    {
+      "fieldname": "developer_name",
+      "fieldtype": "Data",
+      "label": "Developer Name"
+    },
+    {
+      "fieldname": "developer_url",
+      "fieldtype": "Data",
+      "label": "Developer URL"
+    },
+    {
+      "fieldname": "trust_tier",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Trust Tier",
+      "options": "Frappe Official\nVerified\nCommunity",
+      "reqd": 1
+    },
+    {
+      "fieldname": "latest_version",
+      "fieldtype": "Data",
+      "label": "Latest Version"
+    },
+    {
+      "fieldname": "github_url",
+      "fieldtype": "Data",
+      "label": "GitHub URL",
+      "reqd": 1
+    },
+    {
+      "fieldname": "license",
+      "fieldtype": "Data",
+      "label": "License"
+    },
+    {
+      "description": "JSON array of compatible versions",
+      "fieldname": "frappe_compat",
+      "fieldtype": "Small Text",
+      "label": "Frappe Compat"
+    },
+    {
+      "fieldname": "icon_url",
+      "fieldtype": "Data",
+      "label": "Icon URL"
+    },
+    {
+      "fieldname": "rating",
+      "fieldtype": "Float",
+      "label": "Rating"
+    },
+    {
+      "fieldname": "install_count",
+      "fieldtype": "Int",
+      "label": "Install Count"
+    },
+    {
+      "fieldname": "last_updated",
+      "fieldtype": "Datetime",
+      "label": "Last Updated"
+    },
+    {
+      "fieldname": "safety_labels",
+      "fieldtype": "JSON",
+      "label": "Safety Labels"
+    }
+  ],
+  "index_web_pages_for_search": 0,
+  "links": [],
+  "modified": "2026-03-22 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Nextstar Apps Store",
+  "name": "App Listing",
+  "naming_rule": "By fieldname",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "read": 1,
+      "role": "System Manager",
+      "write": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

@@ -1,0 +1,230 @@
+{
+  "actions": [],
+  "creation": "2026-03-27 10:00:00",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "company",
+    "column_break_general",
+    "default_scrap_threshold_kg",
+    "default_scrap_warehouse",
+    "telegram_section",
+    "telegram_bot_token",
+    "telegram_chat_id",
+    "column_break_telegram",
+    "telegram_webhook_url",
+    "alerts_section",
+    "deviation_alert_threshold_pct",
+    "scrap_valuation_section",
+    "scrap_valuation_method",
+    "scrap_fixed_rate",
+    "column_break_scrap",
+    "scrap_pct_of_nvl",
+    "cutting_plan_section",
+    "cp_loss_account",
+    "cp_balance_threshold_kg",
+    "column_break_cp",
+    "cp_valuation_method",
+    "cp_waste_alert_pct",
+    "so_section",
+    "so_estimate_loss_pct",
+    "so_show_nvl_estimate",
+    "demo_data_section",
+    "demo_data_status",
+    "column_break_demo",
+    "demo_data_html"
+  ],
+  "fields": [
+    {
+      "fieldname": "company",
+      "fieldtype": "Link",
+      "label": "Company",
+      "options": "Company",
+      "reqd": 1
+    },
+    {
+      "fieldname": "column_break_general",
+      "fieldtype": "Column Break"
+    },
+    {
+      "default": "5.0",
+      "fieldname": "default_scrap_threshold_kg",
+      "fieldtype": "Float",
+      "label": "Default Scrap Threshold (kg)",
+      "description": "Coils below this weight become scrap"
+    },
+    {
+      "fieldname": "default_scrap_warehouse",
+      "fieldtype": "Link",
+      "label": "Default Scrap Warehouse",
+      "options": "Warehouse"
+    },
+    {
+      "fieldname": "telegram_section",
+      "fieldtype": "Section Break",
+      "label": "Telegram Integration"
+    },
+    {
+      "fieldname": "telegram_bot_token",
+      "fieldtype": "Password",
+      "label": "Telegram Bot Token"
+    },
+    {
+      "fieldname": "telegram_chat_id",
+      "fieldtype": "Data",
+      "label": "Telegram Chat ID",
+      "description": "Director's Telegram chat ID"
+    },
+    {
+      "fieldname": "column_break_telegram",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "telegram_webhook_url",
+      "fieldtype": "Data",
+      "label": "Telegram Webhook URL",
+      "description": "Public webhook URL"
+    },
+    {
+      "fieldname": "alerts_section",
+      "fieldtype": "Section Break",
+      "label": "Alerts"
+    },
+    {
+      "default": "5.0",
+      "fieldname": "deviation_alert_threshold_pct",
+      "fieldtype": "Float",
+      "label": "Deviation Alert Threshold (%)",
+      "description": "Alert if barem vs actual weight exceeds this %"
+    },
+    {
+      "fieldname": "scrap_valuation_section",
+      "fieldtype": "Section Break",
+      "label": "Định giá phế liệu"
+    },
+    {
+      "fieldname": "scrap_valuation_method",
+      "fieldtype": "Select",
+      "label": "Phương pháp định giá phế liệu",
+      "options": "\nGiá cố định\nTỷ lệ % giá NVL\nGiá thị trường theo Item",
+      "default": "Giá cố định",
+      "description": "Cách tính giá trị phế liệu khi hoàn thành công đoạn"
+    },
+    {
+      "fieldname": "scrap_fixed_rate",
+      "fieldtype": "Currency",
+      "label": "Giá phế liệu cố định (VND/kg)",
+      "default": "5000",
+      "depends_on": "eval:doc.scrap_valuation_method=='Giá cố định'",
+      "description": "Áp dụng chung cho tất cả loại phế liệu"
+    },
+    {
+      "fieldname": "column_break_scrap",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "scrap_pct_of_nvl",
+      "fieldtype": "Float",
+      "label": "Tỷ lệ giá phế liệu (% giá NVL)",
+      "default": "30",
+      "depends_on": "eval:doc.scrap_valuation_method=='Tỷ lệ % giá NVL'",
+      "description": "VD: 30% nghĩa là phế liệu = 30% giá NVL đầu vào"
+    },
+    {
+      "fieldname": "cutting_plan_section",
+      "fieldtype": "Section Break",
+      "label": "Cutting Plan (L\u1ec7nh X\u1ea3)"
+    },
+    {
+      "description": "TK 632 \u2014 Gi\u00e1 v\u1ed1n h\u00e0ng b\u00e1n ho\u1eb7c TK 811",
+      "fieldname": "cp_loss_account",
+      "fieldtype": "Link",
+      "label": "T\u00e0i kho\u1ea3n hao h\u1ee5t",
+      "options": "Account"
+    },
+    {
+      "default": "0.5",
+      "description": "Ch\u00eanh l\u1ec7ch t\u1ed1i \u0111a cho ph\u00e9p gi\u1eefa input v\u00e0 output (kg)",
+      "fieldname": "cp_balance_threshold_kg",
+      "fieldtype": "Float",
+      "label": "Ng\u01b0\u1ee1ng ch\u00eanh l\u1ec7ch (kg)"
+    },
+    {
+      "fieldname": "column_break_cp",
+      "fieldtype": "Column Break"
+    },
+    {
+      "default": "same_rate",
+      "description": "same_rate: output c\u00f9ng \u0111\u01a1n gi\u00e1 input",
+      "fieldname": "cp_valuation_method",
+      "fieldtype": "Select",
+      "label": "Ph\u01b0\u01a1ng ph\u00e1p \u0111\u1ecbnh gi\u00e1 output",
+      "options": "\nsame_rate\nscrap_separate\nloss_to_tp"
+    },
+    {
+      "default": "1.0",
+      "description": "G\u1eedi c\u1ea3nh b\u00e1o khi hao h\u1ee5t v\u01b0\u1ee3t ng\u01b0\u1ee1ng n\u00e0y",
+      "fieldname": "cp_waste_alert_pct",
+      "fieldtype": "Float",
+      "label": "Ng\u01b0\u1ee1ng c\u1ea3nh b\u00e1o hao h\u1ee5t (%)"
+    },
+    {
+      "fieldname": "so_section",
+      "fieldtype": "Section Break",
+      "label": "Sales Order"
+    },
+    {
+      "default": "3",
+      "description": "Th\u00eam % n\u00e0y v\u00e0o \u01b0\u1edbc t\u00ednh NVL tr\u00ean Sales Order",
+      "fieldname": "so_estimate_loss_pct",
+      "fieldtype": "Float",
+      "label": "% hao h\u1ee5t \u01b0\u1edbc t\u00ednh tr\u00ean SO"
+    },
+    {
+      "default": "1",
+      "fieldname": "so_show_nvl_estimate",
+      "fieldtype": "Check",
+      "label": "Hi\u1ec3n th\u1ecb \u01b0\u1edbc t\u00ednh NVL tr\u00ean SO"
+    },
+    {
+      "fieldname": "demo_data_section",
+      "fieldtype": "Section Break",
+      "label": "Dữ liệu mẫu"
+    },
+    {
+      "fieldname": "demo_data_status",
+      "fieldtype": "Data",
+      "label": "Trạng thái",
+      "read_only": 1,
+      "description": "Trạng thái dữ liệu mẫu hiện tại"
+    },
+    {
+      "fieldname": "column_break_demo",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "demo_data_html",
+      "fieldtype": "HTML",
+      "options": ""
+    }
+  ],
+  "issingle": 1,
+  "links": [],
+  "modified": "2026-03-27 10:00:00",
+  "modified_by": "Administrator",
+  "module": "Steel Fabrication",
+  "name": "Steel Fabrication Settings",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "read": 1,
+      "role": "System Manager",
+      "write": 1
+    }
+  ],
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 0
+}

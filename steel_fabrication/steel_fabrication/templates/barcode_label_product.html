@@ -1,0 +1,86 @@
+{# Barcode label template for finished products (TP). Print size: 50mm x 25mm thermal label. Usage:
+{% include "steel_fabrication/templates/barcode_label_product.html" %} Context: serial,
+product_name, specs, work_order, customer_name, date #}
+<style>
+	@page {
+		size: 50mm 25mm;
+		margin: 0;
+	}
+
+	@media print {
+		html,
+		body {
+			margin: 0;
+			padding: 0;
+			width: 50mm;
+			height: 25mm;
+		}
+	}
+
+	.sf-label-product {
+		font-family:
+			system-ui,
+			-apple-system,
+			sans-serif;
+		width: 50mm;
+		height: 25mm;
+		padding: 1.5mm 2mm;
+		box-sizing: border-box;
+		overflow: hidden;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+	}
+
+	.sf-label-product .barcode-container {
+		text-align: center;
+		line-height: 0;
+	}
+
+	.sf-label-product .barcode-container svg {
+		width: 44mm;
+		height: 8mm;
+	}
+
+	.sf-label-product .serial {
+		font-family: "Courier New", monospace;
+		font-size: 10pt;
+		font-weight: bold;
+		line-height: 1.1;
+	}
+
+	.sf-label-product .product-info {
+		font-size: 8pt;
+		line-height: 1.1;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.sf-label-product .wo-customer {
+		font-size: 7pt;
+		color: #333;
+		line-height: 1.1;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.sf-label-product .date-line {
+		font-size: 7pt;
+		color: #333;
+		line-height: 1.1;
+	}
+</style>
+
+<div class="sf-label-product">
+	<div class="barcode-container">
+		{{ frappe.call("steel_fabrication.api.barcode.get_code128_svg", code=serial) }}
+	</div>
+	<div class="serial">{{ serial }}</div>
+	<div class="product-info">{{ product_name }}{% if specs %} &mdash; {{ specs }}{% endif %}</div>
+	<div class="wo-customer">
+		{{ work_order }}{% if customer_name %} | KH: {{ customer_name }}{% endif %}
+	</div>
+	<div class="date-line">{{ date }}</div>
+</div>

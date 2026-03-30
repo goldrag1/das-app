@@ -1,0 +1,125 @@
+{
+  "actions": [],
+  "creation": "2026-03-29 10:00:00",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "enabled",
+    "mode",
+    "section_coil",
+    "coil_priority",
+    "wo_priority",
+    "column_break_coil",
+    "allow_cross_wo",
+    "max_slit_knives",
+    "section_thresholds",
+    "max_trim_pct",
+    "min_remnant_length_m",
+    "min_remnant_weight_kg",
+    "column_break_thresh",
+    "slit_kerf_mm"
+  ],
+  "fields": [
+    {
+      "fieldname": "enabled",
+      "fieldtype": "Check",
+      "label": "Enabled",
+      "default": "0"
+    },
+    {
+      "fieldname": "mode",
+      "fieldtype": "Select",
+      "label": "Mode",
+      "options": "\nshadow\nactive",
+      "default": "shadow",
+      "description": "shadow: compare only, active: show suggestions to users"
+    },
+    {
+      "fieldname": "section_coil",
+      "fieldtype": "Section Break",
+      "label": "Coil Selection"
+    },
+    {
+      "fieldname": "coil_priority",
+      "fieldtype": "Select",
+      "label": "Coil Priority",
+      "options": "\nbest_fit\nsmallest_first\nfifo",
+      "default": "best_fit"
+    },
+    {
+      "fieldname": "wo_priority",
+      "fieldtype": "Select",
+      "label": "WO Priority",
+      "options": "\ndeadline\nlargest_first\nsmallest_first",
+      "default": "deadline"
+    },
+    {
+      "fieldname": "column_break_coil",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "allow_cross_wo",
+      "fieldtype": "Check",
+      "label": "Allow Cross-WO",
+      "default": "1"
+    },
+    {
+      "fieldname": "max_slit_knives",
+      "fieldtype": "Int",
+      "label": "Max Slit Knives",
+      "default": "10"
+    },
+    {
+      "fieldname": "section_thresholds",
+      "fieldtype": "Section Break",
+      "label": "Thresholds"
+    },
+    {
+      "fieldname": "max_trim_pct",
+      "fieldtype": "Float",
+      "label": "Max Trim %",
+      "default": "5"
+    },
+    {
+      "fieldname": "min_remnant_length_m",
+      "fieldtype": "Float",
+      "label": "Min Remnant Length (m)",
+      "default": "2"
+    },
+    {
+      "fieldname": "min_remnant_weight_kg",
+      "fieldtype": "Float",
+      "label": "Min Remnant Weight (kg)",
+      "default": "5"
+    },
+    {
+      "fieldname": "column_break_thresh",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "slit_kerf_mm",
+      "fieldtype": "Float",
+      "label": "Slit Kerf (mm)",
+      "default": "2"
+    }
+  ],
+  "issingle": 1,
+  "links": [],
+  "modified": "2026-03-29 10:00:00",
+  "modified_by": "Administrator",
+  "module": "Cutting Optimizer",
+  "name": "Optimizer Settings",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "read": 1,
+      "role": "System Manager",
+      "write": 1
+    }
+  ],
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 0
+}

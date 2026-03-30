@@ -1,0 +1,54 @@
+{
+  "title": "Selling",
+  "name": "Selling",
+  "items": [
+    {
+      "type": "Section Break",
+      "label": "Báo giá",
+      "icon": "receipt-text",
+      "is_workflow_node": 1,
+      "workflow_connects_to": "[\"Đơn bán hàng\"]",
+      "workflow_color": "blue",
+      "workflow_group": "Bán hàng"
+    },
+    {
+      "type": "Link",
+      "label": "Quotation",
+      "link_to": "Quotation",
+      "link_type": "DocType",
+      "child": 1
+    },
+    {
+      "type": "Section Break",
+      "label": "Đơn bán hàng",
+      "icon": "sell",
+      "is_workflow_node": 1,
+      "workflow_connects_to": "[\"Hóa đơn bán\"]",
+      "workflow_color": "green",
+      "workflow_group": "Bán hàng"
+    },
+    {
+      "type": "Link",
+      "label": "Sales Order",
+      "link_to": "Sales Order",
+      "link_type": "DocType",
+      "child": 1
+    },
+    {
+      "type": "Section Break",
+      "label": "Hóa đơn bán",
+      "icon": "receipt",
+      "is_workflow_node": 1,
+      "workflow_connects_to": "[]",
+      "workflow_color": "orange",
+      "workflow_group": "Bán hàng"
+    },
+    {
+      "type": "Link",
+      "label": "Sales Invoice",
+      "link_to": "Sales Invoice",
+      "link_type": "DocType",
+      "child": 1
+    }
+  ]
+}

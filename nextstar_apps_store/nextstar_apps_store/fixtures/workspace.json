@@ -1,0 +1,89 @@
+[
+ {
+  "app": "nextstar_apps_store",
+  "charts": [],
+  "content": "[]",
+  "custom_blocks": [],
+  "docstatus": 0,
+  "doctype": "Workspace",
+  "external_link": null,
+  "for_user": null,
+  "hide_custom": 0,
+  "icon": "apps",
+  "indicator_color": "green",
+  "is_hidden": 0,
+  "label": "Nextstar Apps Store",
+  "link_to": null,
+  "link_type": "DocType",
+  "links": [],
+  "modified": "2026-03-22 20:56:40.837455",
+  "module": "Nextstar Apps Store",
+  "name": "Nextstar Apps Store",
+  "number_cards": [
+   {
+    "label": null,
+    "number_card_name": "Installed Apps"
+   },
+   {
+    "label": null,
+    "number_card_name": "Available Apps"
+   },
+   {
+    "label": null,
+    "number_card_name": "Install History"
+   }
+  ],
+  "parent_page": null,
+  "public": 1,
+  "quick_lists": [],
+  "restrict_to_domain": null,
+  "roles": [],
+  "sequence_id": 0.0,
+  "shortcuts": [
+   {
+    "color": null,
+    "doc_view": "",
+    "format": null,
+    "icon": null,
+    "kanban_board": null,
+    "label": "App Store Settings",
+    "link_to": "App Store Settings",
+    "report_ref_doctype": null,
+    "restrict_to_domain": null,
+    "stats_filter": null,
+    "type": "DocType",
+    "url": null
+   },
+   {
+    "color": null,
+    "doc_view": "",
+    "format": null,
+    "icon": null,
+    "kanban_board": null,
+    "label": "App Listings",
+    "link_to": "App Listing",
+    "report_ref_doctype": null,
+    "restrict_to_domain": null,
+    "stats_filter": null,
+    "type": "DocType",
+    "url": null
+   },
+   {
+    "color": null,
+    "doc_view": "",
+    "format": null,
+    "icon": null,
+    "kanban_board": null,
+    "label": "Install History",
+    "link_to": "App Install Log",
+    "report_ref_doctype": null,
+    "restrict_to_domain": null,
+    "stats_filter": null,
+    "type": "DocType",
+    "url": null
+   }
+  ],
+  "title": "Nextstar Apps Store",
+  "type": "Workspace"
+ }
+]

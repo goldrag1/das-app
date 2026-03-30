@@ -1,0 +1,156 @@
+{
+  "actions": [],
+  "autoname": "naming_series:",
+  "creation": "2026-03-27 10:00:00",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "naming_series",
+    "supplier",
+    "claim_date",
+    "column_break_header",
+    "serial_no",
+    "purchase_receipt",
+    "status",
+    "defect_section",
+    "defect_type",
+    "column_break_defect",
+    "claim_amount",
+    "description_section",
+    "description",
+    "photos",
+    "resolution_section",
+    "resolution"
+  ],
+  "fields": [
+    {
+      "default": "MC-.YYYY.-.#####",
+      "fieldname": "naming_series",
+      "fieldtype": "Select",
+      "hidden": 1,
+      "label": "Naming Series",
+      "options": "MC-.YYYY.-.#####",
+      "print_hide": 1
+    },
+    {
+      "fieldname": "supplier",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Supplier",
+      "options": "Supplier",
+      "reqd": 1
+    },
+    {
+      "default": "Today",
+      "fieldname": "claim_date",
+      "fieldtype": "Date",
+      "in_list_view": 1,
+      "label": "Claim Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "column_break_header",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "serial_no",
+      "fieldtype": "Link",
+      "label": "Serial No",
+      "options": "Serial No",
+      "description": "The defective coil serial"
+    },
+    {
+      "fieldname": "purchase_receipt",
+      "fieldtype": "Link",
+      "label": "Purchase Receipt",
+      "options": "Purchase Receipt"
+    },
+    {
+      "default": "Draft",
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Status",
+      "options": "Draft\nSubmitted\nResolved"
+    },
+    {
+      "fieldname": "defect_section",
+      "fieldtype": "Section Break",
+      "label": "Defect Details"
+    },
+    {
+      "fieldname": "defect_type",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Defect Type",
+      "options": "\nLỗi bề mặt\nSai quy cách\nSai mác thép\nKhác"
+    },
+    {
+      "fieldname": "column_break_defect",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "claim_amount",
+      "fieldtype": "Currency",
+      "label": "Claim Amount"
+    },
+    {
+      "fieldname": "description_section",
+      "fieldtype": "Section Break",
+      "label": "Description"
+    },
+    {
+      "fieldname": "description",
+      "fieldtype": "Text",
+      "label": "Description"
+    },
+    {
+      "fieldname": "photos",
+      "fieldtype": "Attach",
+      "label": "Photos",
+      "description": "Defect photo evidence"
+    },
+    {
+      "fieldname": "resolution_section",
+      "fieldtype": "Section Break",
+      "label": "Resolution",
+      "depends_on": "eval:doc.status=='Resolved'"
+    },
+    {
+      "fieldname": "resolution",
+      "fieldtype": "Text",
+      "label": "Resolution"
+    }
+  ],
+  "issingle": 0,
+  "links": [],
+  "modified": "2026-03-27 10:00:00",
+  "modified_by": "Administrator",
+  "module": "Steel Fabrication",
+  "name": "Material Claim",
+  "naming_rule": "By \"Naming Series\" field",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "read": 1,
+      "role": "System Manager",
+      "write": 1
+    },
+    {
+      "create": 1,
+      "read": 1,
+      "role": "Stock Manager",
+      "write": 1
+    },
+    {
+      "read": 1,
+      "role": "Stock User"
+    }
+  ],
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1
+}

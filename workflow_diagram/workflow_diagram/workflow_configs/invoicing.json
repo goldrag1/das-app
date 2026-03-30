@@ -1,0 +1,116 @@
+{
+  "title": "Invoicing",
+  "name": "Invoicing",
+  "items": [
+    {
+      "type": "Section Break",
+      "label": "Hóa đơn bán",
+      "icon": "receipt",
+      "is_workflow_node": 1,
+      "workflow_connects_to": "[\"Thu tiền\"]",
+      "workflow_color": "blue",
+      "workflow_group": "Phải thu"
+    },
+    {
+      "type": "Link",
+      "label": "Sales Invoice",
+      "link_to": "Sales Invoice",
+      "link_type": "DocType",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "Credit Note",
+      "link_to": "Sales Invoice",
+      "link_type": "DocType",
+      "child": 1
+    },
+    {
+      "type": "Section Break",
+      "label": "Thu tiền",
+      "icon": "arrow-left-to-line",
+      "is_workflow_node": 1,
+      "workflow_connects_to": "[\"Đối soát công nợ\"]",
+      "workflow_color": "blue",
+      "workflow_group": "Phải thu"
+    },
+    {
+      "type": "Link",
+      "label": "Payment Entry (Receive)",
+      "link_to": "Payment Entry",
+      "link_type": "DocType",
+      "child": 1
+    },
+    {
+      "type": "Section Break",
+      "label": "Hóa đơn mua",
+      "icon": "liabilities",
+      "is_workflow_node": 1,
+      "workflow_connects_to": "[\"Chi tiền\"]",
+      "workflow_color": "orange",
+      "workflow_group": "Phải trả"
+    },
+    {
+      "type": "Link",
+      "label": "Purchase Invoice",
+      "link_to": "Purchase Invoice",
+      "link_type": "DocType",
+      "child": 1
+    },
+    {
+      "type": "Link",
+      "label": "Debit Note",
+      "link_to": "Purchase Invoice",
+      "link_type": "DocType",
+      "child": 1
+    },
+    {
+      "type": "Section Break",
+      "label": "Chi tiền",
+      "icon": "arrow-right-from-line",
+      "is_workflow_node": 1,
+      "workflow_connects_to": "[\"Đối soát công nợ\"]",
+      "workflow_color": "orange",
+      "workflow_group": "Phải trả"
+    },
+    {
+      "type": "Link",
+      "label": "Payment Entry (Pay)",
+      "link_to": "Payment Entry",
+      "link_type": "DocType",
+      "child": 1
+    },
+    {
+      "type": "Section Break",
+      "label": "Đối soát công nợ",
+      "icon": "check-circle",
+      "is_workflow_node": 1,
+      "workflow_connects_to": "[\"Bút toán\"]",
+      "workflow_color": "green",
+      "workflow_group": "Kết chuyển"
+    },
+    {
+      "type": "Link",
+      "label": "Payment Reconciliation",
+      "link_to": "Payment Reconciliation",
+      "link_type": "DocType",
+      "child": 1
+    },
+    {
+      "type": "Section Break",
+      "label": "Bút toán",
+      "icon": "book-text",
+      "is_workflow_node": 1,
+      "workflow_connects_to": "[]",
+      "workflow_color": "green",
+      "workflow_group": "Kết chuyển"
+    },
+    {
+      "type": "Link",
+      "label": "Journal Entry",
+      "link_to": "Journal Entry",
+      "link_type": "DocType",
+      "child": 1
+    }
+  ]
+}

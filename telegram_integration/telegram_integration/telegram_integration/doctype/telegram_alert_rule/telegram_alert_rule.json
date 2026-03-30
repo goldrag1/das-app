@@ -1,0 +1,112 @@
+{
+  "actions": [],
+  "autoname": "field:rule_name",
+  "creation": "2026-03-29 10:00:00",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "rule_name",
+    "enabled",
+    "column_break_main",
+    "document_type",
+    "section_break_trigger",
+    "trigger_field",
+    "trigger_value",
+    "condition",
+    "section_break_message",
+    "message_template",
+    "section_break_recipients",
+    "recipients"
+  ],
+  "fields": [
+    {
+      "fieldname": "rule_name",
+      "fieldtype": "Data",
+      "label": "Rule Name",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "default": "1",
+      "fieldname": "enabled",
+      "fieldtype": "Check",
+      "label": "Enabled"
+    },
+    {
+      "fieldname": "column_break_main",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "document_type",
+      "fieldtype": "Link",
+      "label": "Document Type",
+      "options": "DocType",
+      "reqd": 1
+    },
+    {
+      "fieldname": "section_break_trigger",
+      "fieldtype": "Section Break",
+      "label": "Trigger"
+    },
+    {
+      "fieldname": "trigger_field",
+      "fieldtype": "Data",
+      "label": "Trigger Field",
+      "description": "Field name to watch (e.g. status, docstatus, workflow_state)"
+    },
+    {
+      "fieldname": "trigger_value",
+      "fieldtype": "Data",
+      "label": "Trigger Value",
+      "description": "Value that triggers the alert (e.g. Completed, 1)"
+    },
+    {
+      "fieldname": "condition",
+      "fieldtype": "Code",
+      "label": "Condition (Python)",
+      "options": "Python",
+      "description": "Optional: Python expression. Variables: doc, frappe. Must return True to fire."
+    },
+    {
+      "fieldname": "section_break_message",
+      "fieldtype": "Section Break",
+      "label": "Message"
+    },
+    {
+      "fieldname": "message_template",
+      "fieldtype": "Code",
+      "label": "Message Template (Jinja)",
+      "options": "Jinja",
+      "reqd": 1,
+      "description": "Jinja template. Variables: doc, frappe"
+    },
+    {
+      "fieldname": "section_break_recipients",
+      "fieldtype": "Section Break",
+      "label": "Recipients"
+    },
+    {
+      "fieldname": "recipients",
+      "fieldtype": "Table",
+      "label": "Recipients",
+      "options": "Telegram Alert Rule Recipient"
+    }
+  ],
+  "module": "Telegram Integration",
+  "name": "Telegram Alert Rule",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "read": 1,
+      "role": "System Manager",
+      "write": 1
+    }
+  ],
+  "search_fields": "document_type",
+  "sort_field": "creation",
+  "sort_order": "ASC",
+  "title_field": "rule_name",
+  "track_changes": 1
+}

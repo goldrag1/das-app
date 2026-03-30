@@ -1,0 +1,70 @@
+{
+  "title": "Stock",
+  "name": "Stock",
+  "items": [
+    {
+      "type": "Section Break",
+      "label": "Yêu cầu vật tư",
+      "icon": "arrow-left-to-line",
+      "is_workflow_node": 1,
+      "workflow_connects_to": "[\"Nhận hàng\", \"Phiếu kho\"]",
+      "workflow_color": "blue",
+      "workflow_group": "Kho"
+    },
+    {
+      "type": "Link",
+      "label": "Material Request",
+      "link_to": "Material Request",
+      "link_type": "DocType",
+      "child": 1
+    },
+    {
+      "type": "Section Break",
+      "label": "Nhận hàng",
+      "icon": "receipt-text",
+      "is_workflow_node": 1,
+      "workflow_connects_to": "[]",
+      "workflow_color": "green",
+      "workflow_group": "Kho"
+    },
+    {
+      "type": "Link",
+      "label": "Purchase Receipt",
+      "link_to": "Purchase Receipt",
+      "link_type": "DocType",
+      "child": 1
+    },
+    {
+      "type": "Section Break",
+      "label": "Giao hàng",
+      "icon": "truck",
+      "is_workflow_node": 1,
+      "workflow_connects_to": "[]",
+      "workflow_color": "orange",
+      "workflow_group": "Kho"
+    },
+    {
+      "type": "Link",
+      "label": "Delivery Note",
+      "link_to": "Delivery Note",
+      "link_type": "DocType",
+      "child": 1
+    },
+    {
+      "type": "Section Break",
+      "label": "Phiếu kho",
+      "icon": "stock",
+      "is_workflow_node": 1,
+      "workflow_connects_to": "[]",
+      "workflow_color": "purple",
+      "workflow_group": "Kho"
+    },
+    {
+      "type": "Link",
+      "label": "Stock Entry",
+      "link_to": "Stock Entry",
+      "link_type": "DocType",
+      "child": 1
+    }
+  ]
+}

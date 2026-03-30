@@ -1,0 +1,305 @@
+{
+  "actions": [],
+  "autoname": "naming_series:",
+  "creation": "2026-03-29 10:00:00",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "naming_series",
+    "status",
+    "column_break_header",
+    "company",
+    "posting_date",
+    "section_break_input",
+    "input_batch",
+    "input_item",
+    "input_item_name",
+    "column_break_input_dims",
+    "input_warehouse",
+    "steel_type",
+    "thickness_mm",
+    "input_width_mm",
+    "input_length_m",
+    "input_weight_kg",
+    "barem_density",
+    "section_break_output",
+    "items",
+    "section_break_totals",
+    "total_output_weight_kg",
+    "waste_weight_kg",
+    "waste_pct",
+    "column_break_totals",
+    "weight_balance_kg",
+    "section_break_chain",
+    "parent_cutting_plan",
+    "chain_id",
+    "section_break_remarks",
+    "remarks",
+    "amended_from"
+  ],
+  "fields": [
+    {
+      "default": "CP-.YYYY.-.#####",
+      "fieldname": "naming_series",
+      "fieldtype": "Select",
+      "label": "Naming Series",
+      "options": "CP-.YYYY.-.#####",
+      "reqd": 1
+    },
+    {
+      "default": "Draft",
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "label": "Tr\u1ea1ng th\u00e1i",
+      "options": "\nDraft\nSubmitted\nIn Progress\nCompleted\nCancelled",
+      "read_only": 1
+    },
+    {
+      "fieldname": "column_break_header",
+      "fieldtype": "Column Break"
+    },
+    {
+      "default": "{frappe.defaults.get_user_default('Company')}",
+      "fieldname": "company",
+      "fieldtype": "Link",
+      "label": "C\u00f4ng ty",
+      "options": "Company",
+      "reqd": 1
+    },
+    {
+      "default": "Today",
+      "fieldname": "posting_date",
+      "fieldtype": "Date",
+      "label": "Ng\u00e0y",
+      "reqd": 1
+    },
+    {
+      "fieldname": "section_break_input",
+      "fieldtype": "Section Break",
+      "label": "\u0110\u1ea7u v\u00e0o"
+    },
+    {
+      "fieldname": "input_batch",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "M\u00e3 truy xu\u1ea5t (input)",
+      "options": "Batch",
+      "reqd": 1
+    },
+    {
+      "fetch_from": "input_batch.item",
+      "fieldname": "input_item",
+      "fieldtype": "Link",
+      "label": "Item \u0111\u1ea7u v\u00e0o",
+      "options": "Item",
+      "read_only": 1
+    },
+    {
+      "fetch_from": "input_item.item_name",
+      "fieldname": "input_item_name",
+      "fieldtype": "Data",
+      "label": "T\u00ean Item",
+      "read_only": 1
+    },
+    {
+      "fieldname": "column_break_input_dims",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "input_warehouse",
+      "fieldtype": "Link",
+      "label": "Kho ngu\u1ed3n",
+      "options": "Warehouse",
+      "reqd": 1
+    },
+    {
+      "fetch_from": "input_batch.sf_steel_type",
+      "fieldname": "steel_type",
+      "fieldtype": "Link",
+      "label": "Lo\u1ea1i th\u00e9p",
+      "options": "Steel Barem",
+      "read_only": 1
+    },
+    {
+      "fetch_from": "input_batch.sf_thickness_mm",
+      "fieldname": "thickness_mm",
+      "fieldtype": "Float",
+      "label": "\u0110\u1ed9 d\u00e0y (mm)",
+      "read_only": 1
+    },
+    {
+      "fetch_from": "input_batch.sf_width_mm",
+      "fieldname": "input_width_mm",
+      "fieldtype": "Float",
+      "label": "R\u1ed9ng (mm)",
+      "read_only": 1
+    },
+    {
+      "fetch_from": "input_batch.sf_original_length_m",
+      "fieldname": "input_length_m",
+      "fieldtype": "Float",
+      "label": "D\u00e0i (m)",
+      "read_only": 1
+    },
+    {
+      "description": "T\u1ed3n kho th\u1ef1c t\u1ebf c\u1ee7a batch",
+      "fieldname": "input_weight_kg",
+      "fieldtype": "Float",
+      "label": "Tr\u1ecdng l\u01b0\u1ee3ng (kg)",
+      "read_only": 1
+    },
+    {
+      "fetch_from": "steel_type.density",
+      "fieldname": "barem_density",
+      "fieldtype": "Float",
+      "label": "T\u1ef7 tr\u1ecdng",
+      "read_only": 1
+    },
+    {
+      "fieldname": "section_break_output",
+      "fieldtype": "Section Break",
+      "label": "\u0110\u1ea7u ra"
+    },
+    {
+      "fieldname": "items",
+      "fieldtype": "Table",
+      "label": "Danh s\u00e1ch \u0111\u1ea7u ra",
+      "options": "Cutting Plan Item"
+    },
+    {
+      "fieldname": "section_break_totals",
+      "fieldtype": "Section Break",
+      "label": "T\u1ed5ng k\u1ebft"
+    },
+    {
+      "fieldname": "total_output_weight_kg",
+      "fieldtype": "Float",
+      "label": "T\u1ed5ng TL \u0111\u1ea7u ra (kg)",
+      "read_only": 1
+    },
+    {
+      "fieldname": "waste_weight_kg",
+      "fieldtype": "Float",
+      "label": "Hao h\u1ee5t (kg)",
+      "read_only": 1
+    },
+    {
+      "fieldname": "waste_pct",
+      "fieldtype": "Percent",
+      "label": "% hao h\u1ee5t",
+      "read_only": 1
+    },
+    {
+      "fieldname": "column_break_totals",
+      "fieldtype": "Column Break"
+    },
+    {
+      "description": "= input - t\u1ed5ng output - hao h\u1ee5t. Ph\u1ea3i = 0 khi ho\u00e0n th\u00e0nh.",
+      "fieldname": "weight_balance_kg",
+      "fieldtype": "Float",
+      "label": "Ch\u00eanh l\u1ec7ch (kg)",
+      "read_only": 1
+    },
+    {
+      "collapsible": 1,
+      "fieldname": "section_break_chain",
+      "fieldtype": "Section Break",
+      "label": "Chu\u1ed7i L\u1ec7nh X\u1ea3"
+    },
+    {
+      "fieldname": "parent_cutting_plan",
+      "fieldtype": "Link",
+      "label": "L\u1ec7nh X\u1ea3 tr\u01b0\u1edbc",
+      "options": "Cutting Plan"
+    },
+    {
+      "description": "T\u1ef1 \u0111\u1ed9ng \u2014 nh\u00f3m c\u00e1c LX trong c\u00f9ng chu\u1ed7i",
+      "fieldname": "chain_id",
+      "fieldtype": "Data",
+      "label": "Chain ID",
+      "read_only": 1
+    },
+    {
+      "fieldname": "section_break_remarks",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "remarks",
+      "fieldtype": "Small Text",
+      "label": "Ghi ch\u00fa"
+    },
+    {
+      "fieldname": "amended_from",
+      "fieldtype": "Link",
+      "label": "Amended From",
+      "no_copy": 1,
+      "options": "Cutting Plan",
+      "print_hide": 1,
+      "read_only": 1
+    }
+  ],
+  "index_web_pages_for_search": 0,
+  "is_submittable": 1,
+  "links": [],
+  "modified": "2026-03-29 10:00:00",
+  "modified_by": "Administrator",
+  "module": "Steel Fabrication",
+  "name": "Cutting Plan",
+  "naming_rule": "By \"Naming Series\" field",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "amend": 1,
+      "cancel": 1,
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "submit": 1,
+      "write": 1
+    },
+    {
+      "amend": 1,
+      "cancel": 1,
+      "create": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Manufacturing Manager",
+      "share": 1,
+      "submit": 1,
+      "write": 1
+    },
+    {
+      "create": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Manufacturing User",
+      "share": 1,
+      "submit": 1,
+      "write": 1
+    },
+    {
+      "read": 1,
+      "role": "Stock User"
+    }
+  ],
+  "search_fields": "input_batch, steel_type, status",
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "states": [],
+  "title_field": "input_batch",
+  "track_changes": 1
+}

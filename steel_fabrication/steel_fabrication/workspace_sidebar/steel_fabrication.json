@@ -1,0 +1,68 @@
+{
+ "app": "steel_fabrication",
+ "creation": "2026-03-27 21:22:09.245195",
+ "docstatus": 0,
+ "doctype": "Workspace Sidebar",
+ "idx": 0,
+ "items": [
+  {
+   "child": 0,
+   "collapsible": 1,
+   "indent": 0,
+   "is_workflow_node": 0,
+   "keep_closed": 0,
+   "label": "Steel Fabrication",
+   "link_to": "Steel Fabrication",
+   "link_type": "Workspace",
+   "show_arrow": 0,
+   "type": "Link",
+   "workflow_color": "auto"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "indent": 0,
+   "is_workflow_node": 0,
+   "keep_closed": 0,
+   "label": "Steel Barem",
+   "link_to": "Steel Barem",
+   "link_type": "DocType",
+   "show_arrow": 0,
+   "type": "Link",
+   "workflow_color": "auto"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "indent": 0,
+   "is_workflow_node": 0,
+   "keep_closed": 0,
+   "label": "Material Claim",
+   "link_to": "Material Claim",
+   "link_type": "DocType",
+   "show_arrow": 0,
+   "type": "Link",
+   "workflow_color": "auto"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "indent": 0,
+   "is_workflow_node": 0,
+   "keep_closed": 0,
+   "label": "Steel Fabrication Settings",
+   "link_to": "Steel Fabrication Settings",
+   "link_type": "DocType",
+   "show_arrow": 0,
+   "type": "Link",
+   "workflow_color": "auto"
+  }
+ ],
+ "modified": "2026-03-27 21:22:09.245195",
+ "modified_by": "Administrator",
+ "module": "Steel Fabrication",
+ "name": "Steel Fabrication",
+ "owner": "Administrator",
+ "standard": 1,
+ "title": "Steel Fabrication"
+}

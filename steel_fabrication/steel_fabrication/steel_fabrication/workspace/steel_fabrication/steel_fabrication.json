@@ -1,0 +1,121 @@
+{
+ "app": "steel_fabrication",
+ "charts": [],
+ "content": "[]",
+ "creation": "2026-03-28 07:37:58.517036",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "tool",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "Steel Fabrication",
+ "link_type": "DocType",
+ "links": [],
+ "modified": "2026-03-28 07:37:58.517036",
+ "modified_by": "Administrator",
+ "module": "Steel Fabrication",
+ "name": "Steel Fabrication",
+ "number_cards": [],
+ "owner": "Administrator",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 5.0,
+ "shortcuts": [
+  {
+   "doc_view": "",
+   "label": "\ud83c\udfed X\u01b0\u1edfng S\u1ea3n Xu\u1ea5t",
+   "type": "URL",
+   "url": "/app/shop-floor"
+  },
+  {
+   "doc_view": "",
+   "label": "\ud83d\udccb L\u1ec7nh S\u1ea3n Xu\u1ea5t",
+   "link_to": "Work Order",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "",
+   "label": "\ud83d\udcb0 B\u00e1o Gi\u00e1",
+   "link_to": "Quotation",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "",
+   "label": "\ud83d\udce6 \u0110\u01a1n H\u00e0ng",
+   "link_to": "Sales Order",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "",
+   "label": "\ud83d\udcca Barem Th\u00e9p",
+   "link_to": "Steel Barem",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "",
+   "label": "\ud83d\udd27 S\u1ea3n Ph\u1ea9m",
+   "link_to": "Item",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "",
+   "label": "\ud83d\udc65 Kh\u00e1ch H\u00e0ng",
+   "link_to": "Customer",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "",
+   "label": "\ud83c\udfe2 Nh\u00e0 Cung C\u1ea5p",
+   "link_to": "Supplier",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "",
+   "label": "\ud83d\udcd0 \u0110\u1ecbnh M\u1ee9c BOM",
+   "link_to": "BOM",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "",
+   "label": "\ud83d\udce5 Phi\u1ebfu Nh\u1eadp Kho",
+   "link_to": "Purchase Receipt",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "",
+   "label": "\ud83d\ude9b Phi\u1ebfu Giao H\u00e0ng",
+   "link_to": "Delivery Note",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "",
+   "label": "\ud83d\udcc4 H\u00f3a \u0110\u01a1n B\u00e1n",
+   "link_to": "Sales Invoice",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "",
+   "label": "\ud83d\udd22 Serial No",
+   "link_to": "Serial No",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "",
+   "label": "\u26a0\ufe0f Claim NCC",
+   "link_to": "Material Claim",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "",
+   "label": "\u2699\ufe0f C\u00e0i \u0110\u1eb7t",
+   "link_to": "Steel Fabrication Settings",
+   "type": "DocType"
+  }
+ ],
+ "title": "Steel Fabrication",
+ "type": "Workspace"
+}

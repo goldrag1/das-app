@@ -1,0 +1,2234 @@
+/* ============================================================
+   Nextstar App Store — Stylesheet
+   All tokens from DESIGN.md as CSS custom properties (--ns-*)
+   ============================================================ */
+
+:root {
+	/* Primary */
+	--ns-primary: #0066cc;
+	--ns-primary-hover: #0052a3;
+	--ns-primary-light: #e8f0fe;
+
+	/* Trust */
+	--ns-frappe-official: #1a73e8;
+	--ns-frappe-official-light: #e8f0fe;
+	--ns-verified: #059669;
+	--ns-verified-light: #d1fae5;
+	--ns-community: #d97706;
+	--ns-community-light: #fef3c7;
+
+	/* Semantic */
+	--ns-error: #dc2626;
+	--ns-error-light: #fee2e2;
+
+	/* Neutrals (light) */
+	--ns-bg: #f5f5f7;
+	--ns-surface: #ffffff;
+	--ns-border: #e5e5e7;
+	--ns-text: #1d1d1f;
+	--ns-text-secondary: #6e6e73;
+	--ns-text-muted: #86868b;
+
+	/* Spacing */
+	--ns-space-2xs: 2px;
+	--ns-space-xs: 4px;
+	--ns-space-sm: 8px;
+	--ns-space-md: 16px;
+	--ns-space-lg: 24px;
+	--ns-space-xl: 32px;
+	--ns-space-2xl: 48px;
+	--ns-space-3xl: 64px;
+
+	/* Radius */
+	--ns-radius-sm: 4px;
+	--ns-radius-md: 8px;
+	--ns-radius-lg: 14px;
+	--ns-radius-xl: 20px;
+	--ns-radius-full: 9999px;
+
+	/* Shadows */
+	--ns-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+	--ns-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+	--ns-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.1);
+
+	/* Motion */
+	--ns-duration-micro: 50ms;
+	--ns-duration-short: 150ms;
+	--ns-duration-medium: 300ms;
+	--ns-duration-long: 400ms;
+	--ns-ease-enter: cubic-bezier(0, 0, 0.2, 1);
+	--ns-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+	--ns-ease-move: cubic-bezier(0.4, 0, 0.2, 1);
+
+	/* Typography */
+	--ns-font-display:
+		"Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+	--ns-font-body:
+		-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--ns-font-mono: "SF Mono", "Fira Code", "Cascadia Code", "Menlo", monospace;
+}
+
+/* Dark mode */
+[data-theme="dark"],
+.dark {
+	--ns-bg: #1c1c1e;
+	--ns-surface: #2c2c2e;
+	--ns-border: #3a3a3c;
+	--ns-text: #f5f5f7;
+	--ns-text-secondary: #a1a1a6;
+	--ns-text-muted: #6e6e73;
+	--ns-primary-light: #1a2a3e;
+	--ns-frappe-official: #6ea8f0;
+	--ns-frappe-official-light: #1a2a3e;
+	--ns-verified-light: #1a2e24;
+	--ns-community-light: #2e2a1a;
+	--ns-error-light: #2e1a1a;
+	--ns-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
+	--ns-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+	--ns-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
+	--ns-primary: #4d9fe6;
+	--ns-primary-hover: #3d8fd6;
+	--ns-verified: #34d399;
+	--ns-community: #fbbf24;
+	--ns-error: #f87171;
+}
+
+/* ============================================================
+   Base Layout
+   ============================================================ */
+
+.ns-app-store {
+	font-family: var(--ns-font-body);
+	color: var(--ns-text);
+	background: var(--ns-bg);
+	min-height: 60vh;
+	padding: var(--ns-space-lg);
+}
+
+/* ============================================================
+   Top Navigation Tabs
+   ============================================================ */
+
+.ns-tab-nav {
+	display: flex;
+	gap: var(--ns-space-lg);
+	border-bottom: 1px solid var(--ns-border);
+	margin-bottom: var(--ns-space-xl);
+	padding-bottom: 0;
+}
+
+.ns-tab-btn {
+	background: none;
+	border: none;
+	padding: var(--ns-space-sm) var(--ns-space-xs);
+	padding-bottom: var(--ns-space-md);
+	font-family: var(--ns-font-body);
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--ns-text-muted);
+	cursor: pointer;
+	position: relative;
+	min-height: 44px;
+	transition: color var(--ns-duration-short) var(--ns-ease-move);
+}
+
+.ns-tab-btn:hover {
+	color: var(--ns-text);
+}
+
+.ns-tab-btn:focus-visible {
+	outline: 3px solid var(--ns-primary);
+	outline-offset: 2px;
+	border-radius: var(--ns-radius-sm);
+}
+
+.ns-tab-btn.active {
+	color: var(--ns-primary);
+}
+
+.ns-tab-btn.active::after {
+	content: "";
+	position: absolute;
+	bottom: -1px;
+	left: 0;
+	right: 0;
+	height: 3px;
+	background: var(--ns-primary);
+	border-radius: var(--ns-radius-sm) var(--ns-radius-sm) 0 0;
+}
+
+/* ============================================================
+   Search Input
+   ============================================================ */
+
+.ns-search-wrap {
+	margin-bottom: var(--ns-space-lg);
+	position: relative;
+}
+
+.ns-search-input {
+	width: 100%;
+	max-width: 420px;
+	padding: var(--ns-space-sm) var(--ns-space-md);
+	padding-left: 40px;
+	font-family: var(--ns-font-body);
+	font-size: 15px;
+	border: 1px solid var(--ns-border);
+	border-radius: var(--ns-radius-md);
+	background: var(--ns-surface);
+	color: var(--ns-text);
+	min-height: 44px;
+	transition:
+		border-color var(--ns-duration-short) var(--ns-ease-move),
+		box-shadow var(--ns-duration-short) var(--ns-ease-move);
+}
+
+.ns-search-input::placeholder {
+	color: var(--ns-text-muted);
+}
+
+.ns-search-input:focus {
+	outline: none;
+	border-color: var(--ns-primary);
+	box-shadow: 0 0 0 3px var(--ns-primary-light);
+}
+
+.ns-search-icon {
+	position: absolute;
+	left: 12px;
+	top: 50%;
+	transform: translateY(-50%);
+	color: var(--ns-text-muted);
+	pointer-events: none;
+	font-size: 14px;
+}
+
+/* ============================================================
+   Hero Card — App of the Week
+   ============================================================ */
+
+.ns-hero-card {
+	background: linear-gradient(135deg, #1d1d1f 0%, #2c2c2e 50%, #1d1d1f 100%);
+	border-radius: var(--ns-radius-lg);
+	padding: var(--ns-space-2xl);
+	margin-bottom: var(--ns-space-xl);
+	color: #f5f5f7;
+	box-shadow: var(--ns-shadow-lg);
+	cursor: pointer;
+	transition:
+		transform var(--ns-duration-short) var(--ns-ease-move),
+		box-shadow var(--ns-duration-short) var(--ns-ease-move);
+}
+
+.ns-hero-card:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+}
+
+.ns-hero-card:focus-visible {
+	outline: 3px solid var(--ns-primary);
+	outline-offset: 2px;
+}
+
+.ns-hero-label {
+	font-family: var(--ns-font-body);
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 1.5px;
+	color: #86868b;
+	margin-bottom: var(--ns-space-sm);
+}
+
+.ns-hero-title {
+	font-family: var(--ns-font-display);
+	font-size: 42px;
+	font-weight: 900;
+	line-height: 1.1;
+	margin-bottom: var(--ns-space-sm);
+}
+
+.ns-hero-subtitle {
+	font-family: var(--ns-font-display);
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.3;
+	color: #a1a1a6;
+	margin-bottom: var(--ns-space-md);
+}
+
+.ns-hero-desc {
+	font-size: 15px;
+	line-height: 1.7;
+	color: #a1a1a6;
+	max-width: 600px;
+}
+
+.ns-hero-meta {
+	display: flex;
+	align-items: center;
+	gap: var(--ns-space-md);
+	margin-top: var(--ns-space-lg);
+}
+
+/* ============================================================
+   Section Headers
+   ============================================================ */
+
+.ns-section-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: var(--ns-space-md);
+}
+
+.ns-section-title {
+	font-family: var(--ns-font-display);
+	font-size: 28px;
+	font-weight: 900;
+	line-height: 1.2;
+	color: var(--ns-text);
+}
+
+.ns-section-subtitle {
+	font-family: var(--ns-font-display);
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 1.3;
+	color: var(--ns-text);
+}
+
+.ns-section-link {
+	font-size: 15px;
+	color: var(--ns-primary);
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.ns-section-link:hover {
+	text-decoration: underline;
+}
+
+/* ============================================================
+   Category Pills
+   ============================================================ */
+
+.ns-category-pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ns-space-sm);
+	margin-bottom: var(--ns-space-lg);
+}
+
+.ns-pill {
+	padding: var(--ns-space-sm) var(--ns-space-md);
+	border-radius: var(--ns-radius-full);
+	border: 1px solid var(--ns-border);
+	background: var(--ns-surface);
+	color: var(--ns-text-secondary);
+	font-family: var(--ns-font-body);
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+	min-height: 44px;
+	display: inline-flex;
+	align-items: center;
+	transition:
+		background var(--ns-duration-short) var(--ns-ease-move),
+		color var(--ns-duration-short) var(--ns-ease-move),
+		border-color var(--ns-duration-short) var(--ns-ease-move);
+}
+
+.ns-pill:hover {
+	border-color: var(--ns-primary);
+	color: var(--ns-primary);
+}
+
+.ns-pill:focus-visible {
+	outline: 3px solid var(--ns-primary);
+	outline-offset: 2px;
+}
+
+.ns-pill.active {
+	background: var(--ns-primary);
+	border-color: var(--ns-primary);
+	color: #ffffff;
+}
+
+/* ============================================================
+   App Card Grid
+   ============================================================ */
+
+.ns-app-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: var(--ns-space-md);
+	margin-bottom: var(--ns-space-xl);
+}
+
+@media (max-width: 1200px) {
+	.ns-app-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (max-width: 768px) {
+	.ns-app-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* ============================================================
+   App Card
+   ============================================================ */
+
+.ns-app-card {
+	background: var(--ns-surface);
+	border-radius: var(--ns-radius-lg);
+	border: 1px solid var(--ns-border);
+	border-left: 3px solid var(--ns-community);
+	padding: var(--ns-space-lg);
+	box-shadow: var(--ns-shadow-sm);
+	cursor: pointer;
+	transition:
+		transform var(--ns-duration-short) var(--ns-ease-move),
+		box-shadow var(--ns-duration-short) var(--ns-ease-move);
+	display: flex;
+	flex-direction: column;
+	gap: var(--ns-space-sm);
+}
+
+.ns-app-card:hover {
+	transform: translateY(-2px);
+	box-shadow: var(--ns-shadow-md);
+}
+
+.ns-app-card:focus-visible {
+	outline: 3px solid var(--ns-primary);
+	outline-offset: 2px;
+}
+
+.ns-app-card.trust-frappe-official {
+	border-left-color: var(--ns-frappe-official);
+}
+
+.ns-app-card.trust-verified {
+	border-left-color: var(--ns-verified);
+}
+
+.ns-app-card.trust-community {
+	border-left-color: var(--ns-community);
+}
+
+.ns-app-card.trust-local {
+	border-left-color: var(--ns-border);
+}
+
+.ns-app-card-header {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--ns-space-md);
+}
+
+.ns-app-icon {
+	width: 48px;
+	height: 48px;
+	border-radius: var(--ns-radius-md);
+	background: var(--ns-primary-light);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 24px;
+	flex-shrink: 0;
+}
+
+.ns-app-info {
+	flex: 1;
+	min-width: 0;
+}
+
+.ns-app-title {
+	font-family: var(--ns-font-body);
+	font-size: 15px;
+	font-weight: 700;
+	color: var(--ns-text);
+	line-height: 1.3;
+	margin-bottom: var(--ns-space-2xs);
+}
+
+.ns-app-developer {
+	font-size: 13px;
+	color: var(--ns-text-muted);
+	line-height: 1.5;
+}
+
+.ns-app-desc {
+	font-size: 13px;
+	color: var(--ns-text-secondary);
+	line-height: 1.5;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.ns-app-card-footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: auto;
+	padding-top: var(--ns-space-sm);
+}
+
+.ns-app-meta {
+	display: flex;
+	align-items: center;
+	gap: var(--ns-space-sm);
+	flex-wrap: wrap;
+}
+
+/* ============================================================
+   Trust Badge
+   ============================================================ */
+
+.ns-trust-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--ns-space-xs);
+	padding: var(--ns-space-2xs) var(--ns-space-sm);
+	border-radius: var(--ns-radius-sm);
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+.ns-trust-badge.frappe-official {
+	background: var(--ns-frappe-official-light);
+	color: var(--ns-frappe-official);
+	font-weight: 700;
+}
+
+.ns-trust-badge.verified {
+	background: var(--ns-verified-light);
+	color: var(--ns-verified);
+}
+
+.ns-trust-badge.community {
+	background: var(--ns-community-light);
+	color: var(--ns-community);
+}
+
+.ns-trust-badge.local {
+	background: var(--ns-bg);
+	color: var(--ns-text-muted);
+	border: 1px solid var(--ns-border);
+}
+
+/* ============================================================
+   Rating & Install Count
+   ============================================================ */
+
+.ns-rating {
+	font-size: 13px;
+	color: var(--ns-text-secondary);
+	display: flex;
+	align-items: center;
+	gap: var(--ns-space-2xs);
+}
+
+.ns-rating-star {
+	color: #fbbf24;
+}
+
+.ns-install-count {
+	font-family: var(--ns-font-mono);
+	font-size: 13px;
+	color: var(--ns-text-muted);
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+
+.ns-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--ns-space-sm);
+	padding: var(--ns-space-sm) var(--ns-space-md);
+	border-radius: var(--ns-radius-md);
+	font-family: var(--ns-font-body);
+	font-size: 13px;
+	font-weight: 600;
+	border: none;
+	cursor: pointer;
+	min-height: 44px;
+	transition:
+		background var(--ns-duration-micro) var(--ns-ease-move),
+		transform var(--ns-duration-micro) var(--ns-ease-move);
+}
+
+.ns-btn:active {
+	transform: scale(0.97);
+}
+
+.ns-btn:focus-visible {
+	outline: 3px solid var(--ns-primary);
+	outline-offset: 2px;
+}
+
+.ns-btn-primary {
+	background: var(--ns-primary);
+	color: #ffffff;
+}
+
+.ns-btn-primary:hover {
+	background: var(--ns-primary-hover);
+}
+
+.ns-btn-secondary {
+	background: var(--ns-primary-light);
+	color: var(--ns-primary);
+}
+
+.ns-btn-secondary:hover {
+	background: var(--ns-primary);
+	color: #ffffff;
+}
+
+.ns-btn-danger {
+	background: var(--ns-error-light);
+	color: var(--ns-error);
+}
+
+.ns-btn-danger:hover {
+	background: var(--ns-error);
+	color: #ffffff;
+}
+
+.ns-btn-installed {
+	background: var(--ns-verified-light);
+	color: var(--ns-verified);
+	cursor: default;
+}
+
+.ns-btn-sm {
+	padding: var(--ns-space-xs) var(--ns-space-sm);
+	font-size: 11px;
+	min-height: 32px;
+}
+
+/* ============================================================
+   Horizontal Scroll Row (App Tiles)
+   ============================================================ */
+
+.ns-scroll-row {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	gap: var(--ns-space-md);
+	margin-bottom: var(--ns-space-xl);
+}
+
+.ns-app-tile {
+	background: var(--ns-surface);
+	border-radius: var(--ns-radius-lg);
+	border: 1px solid var(--ns-border);
+	border-left: 3px solid var(--ns-community);
+	padding: var(--ns-space-md);
+	box-shadow: var(--ns-shadow-sm);
+	cursor: pointer;
+	transition:
+		transform var(--ns-duration-short) var(--ns-ease-move),
+		box-shadow var(--ns-duration-short) var(--ns-ease-move);
+}
+
+.ns-app-tile:hover {
+	transform: translateY(-2px);
+	box-shadow: var(--ns-shadow-md);
+}
+
+.ns-app-tile:focus-visible {
+	outline: 3px solid var(--ns-primary);
+	outline-offset: 2px;
+}
+
+.ns-app-tile.trust-frappe-official {
+	border-left-color: var(--ns-frappe-official);
+}
+
+.ns-app-tile.trust-verified {
+	border-left-color: var(--ns-verified);
+}
+
+.ns-app-tile.trust-community {
+	border-left-color: var(--ns-community);
+}
+
+.ns-app-tile.trust-local {
+	border-left-color: var(--ns-border);
+}
+
+.ns-tile-header {
+	display: flex;
+	align-items: center;
+	gap: var(--ns-space-sm);
+	margin-bottom: var(--ns-space-sm);
+}
+
+.ns-tile-icon {
+	width: 48px;
+	height: 48px;
+	border-radius: var(--ns-radius-md);
+	background: var(--ns-primary-light);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 24px;
+	flex-shrink: 0;
+}
+
+.ns-tile-title {
+	font-size: 15px;
+	font-weight: 700;
+	color: var(--ns-text);
+}
+
+.ns-tile-developer {
+	font-size: 13px;
+	color: var(--ns-text-muted);
+}
+
+.ns-tile-desc {
+	font-size: 13px;
+	color: var(--ns-text-secondary);
+	line-height: 1.5;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+/* ============================================================
+   Detail Slide-in Panel
+   ============================================================ */
+
+.ns-detail-overlay {
+	position: fixed;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.3);
+	z-index: 1050;
+	opacity: 0;
+	visibility: hidden;
+	transition:
+		opacity var(--ns-duration-medium) var(--ns-ease-move),
+		visibility var(--ns-duration-medium) var(--ns-ease-move);
+}
+
+.ns-detail-overlay.open {
+	opacity: 1;
+	visibility: visible;
+}
+
+.ns-detail-panel {
+	position: fixed;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	width: 520px;
+	max-width: 100%;
+	background: var(--ns-surface);
+	z-index: 1051;
+	transform: translateX(100%);
+	transition: transform var(--ns-duration-medium) var(--ns-ease-enter);
+	overflow-y: auto;
+	box-shadow: var(--ns-shadow-lg);
+	display: flex;
+	flex-direction: column;
+}
+
+.ns-detail-panel.open {
+	transform: translateX(0);
+}
+
+.ns-detail-close {
+	position: absolute;
+	top: var(--ns-space-md);
+	right: var(--ns-space-md);
+	background: var(--ns-bg);
+	border: 1px solid var(--ns-border);
+	border-radius: var(--ns-radius-full);
+	width: 36px;
+	height: 36px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	font-size: 18px;
+	color: var(--ns-text-secondary);
+	z-index: 1;
+	transition: background var(--ns-duration-short) var(--ns-ease-move);
+}
+
+.ns-detail-close:hover {
+	background: var(--ns-border);
+}
+
+.ns-detail-close:focus-visible {
+	outline: 3px solid var(--ns-primary);
+	outline-offset: 2px;
+}
+
+.ns-detail-body {
+	padding: var(--ns-space-2xl) var(--ns-space-xl);
+	flex: 1;
+}
+
+.ns-detail-icon {
+	width: 72px;
+	height: 72px;
+	border-radius: var(--ns-radius-lg);
+	background: var(--ns-primary-light);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 36px;
+	margin-bottom: var(--ns-space-md);
+}
+
+.ns-detail-title {
+	font-family: var(--ns-font-display);
+	font-size: 28px;
+	font-weight: 900;
+	line-height: 1.2;
+	color: var(--ns-text);
+	margin-bottom: var(--ns-space-xs);
+}
+
+.ns-detail-developer {
+	font-size: 15px;
+	color: var(--ns-text-secondary);
+	margin-bottom: var(--ns-space-md);
+}
+
+.ns-detail-desc {
+	font-size: 15px;
+	line-height: 1.7;
+	color: var(--ns-text);
+	margin-bottom: var(--ns-space-lg);
+}
+
+.ns-detail-meta-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ns-space-md);
+	margin-bottom: var(--ns-space-lg);
+}
+
+.ns-detail-meta-item {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ns-space-2xs);
+}
+
+.ns-detail-meta-label {
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	color: var(--ns-text-muted);
+}
+
+.ns-detail-meta-value {
+	font-family: var(--ns-font-mono);
+	font-size: 13px;
+	color: var(--ns-text);
+	font-weight: 600;
+}
+
+.ns-detail-actions {
+	display: flex;
+	gap: var(--ns-space-sm);
+	margin-bottom: var(--ns-space-xl);
+}
+
+/* ============================================================
+   Safety Scan Labels Grid
+   ============================================================ */
+
+.ns-safety-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--ns-space-sm);
+	margin-bottom: var(--ns-space-lg);
+}
+
+.ns-safety-label {
+	background: var(--ns-bg);
+	border-radius: var(--ns-radius-md);
+	padding: var(--ns-space-md);
+}
+
+.ns-safety-label-title {
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	color: var(--ns-text-muted);
+	margin-bottom: var(--ns-space-xs);
+}
+
+.ns-safety-label-value {
+	font-size: 18px;
+	font-weight: 700;
+	color: var(--ns-text);
+	margin-bottom: var(--ns-space-2xs);
+}
+
+.ns-safety-label-desc {
+	font-size: 11px;
+	color: var(--ns-text-muted);
+}
+
+/* ============================================================
+   Safety Scan Modal
+   ============================================================ */
+
+.ns-scan-modal-overlay {
+	position: fixed;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.5);
+	z-index: 1060;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	opacity: 0;
+	visibility: hidden;
+	transition:
+		opacity var(--ns-duration-medium) var(--ns-ease-move),
+		visibility var(--ns-duration-medium) var(--ns-ease-move);
+}
+
+.ns-scan-modal-overlay.open {
+	opacity: 1;
+	visibility: visible;
+}
+
+.ns-scan-modal {
+	background: var(--ns-surface);
+	border-radius: var(--ns-radius-lg);
+	box-shadow: var(--ns-shadow-lg);
+	width: 560px;
+	max-width: calc(100% - 32px);
+	max-height: 80vh;
+	overflow-y: auto;
+	padding: var(--ns-space-xl);
+}
+
+.ns-scan-modal-title {
+	font-family: var(--ns-font-display);
+	font-size: 20px;
+	font-weight: 700;
+	color: var(--ns-text);
+	margin-bottom: var(--ns-space-md);
+}
+
+.ns-scan-finding {
+	display: flex;
+	gap: var(--ns-space-sm);
+	padding: var(--ns-space-sm) 0;
+	border-bottom: 1px solid var(--ns-border);
+}
+
+.ns-scan-finding:last-child {
+	border-bottom: none;
+}
+
+.ns-scan-severity {
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	padding: var(--ns-space-2xs) var(--ns-space-sm);
+	border-radius: var(--ns-radius-sm);
+	flex-shrink: 0;
+	height: fit-content;
+}
+
+.ns-scan-severity.critical {
+	background: var(--ns-error-light);
+	color: var(--ns-error);
+}
+
+.ns-scan-severity.warning {
+	background: var(--ns-community-light);
+	color: var(--ns-community);
+}
+
+.ns-scan-severity.info {
+	background: var(--ns-primary-light);
+	color: var(--ns-primary);
+}
+
+.ns-scan-detail {
+	font-size: 13px;
+	color: var(--ns-text);
+	line-height: 1.5;
+}
+
+.ns-scan-file {
+	font-family: var(--ns-font-mono);
+	font-size: 11px;
+	color: var(--ns-text-muted);
+}
+
+.ns-scan-summary {
+	margin-top: var(--ns-space-md);
+	padding: var(--ns-space-md);
+	background: var(--ns-bg);
+	border-radius: var(--ns-radius-md);
+	font-size: 13px;
+	color: var(--ns-text-secondary);
+}
+
+.ns-scan-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: var(--ns-space-sm);
+	margin-top: var(--ns-space-lg);
+}
+
+/* ============================================================
+   Progress Bar
+   ============================================================ */
+
+.ns-progress-wrap {
+	margin: var(--ns-space-lg) 0;
+}
+
+.ns-progress-bar {
+	width: 100%;
+	height: 8px;
+	background: var(--ns-bg);
+	border-radius: var(--ns-radius-full);
+	overflow: hidden;
+}
+
+.ns-progress-fill {
+	height: 100%;
+	background: var(--ns-primary);
+	border-radius: var(--ns-radius-full);
+	transition: width 0.3s linear;
+	min-width: 0;
+}
+
+.ns-progress-label {
+	font-size: 13px;
+	color: var(--ns-text-secondary);
+	margin-top: var(--ns-space-sm);
+	display: flex;
+	align-items: center;
+	gap: var(--ns-space-sm);
+}
+
+.ns-progress-label .ns-spinner {
+	display: inline-block;
+	width: 14px;
+	height: 14px;
+	border: 2px solid var(--ns-border);
+	border-top-color: var(--ns-primary);
+	border-radius: 50%;
+	animation: ns-spin 0.8s linear infinite;
+}
+
+@keyframes ns-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* ============================================================
+   GitHub Install Section
+   ============================================================ */
+
+.ns-github-install {
+	background: var(--ns-surface);
+	border: 1px dashed var(--ns-border);
+	border-radius: var(--ns-radius-lg);
+	padding: var(--ns-space-xl);
+	text-align: center;
+	margin-top: var(--ns-space-xl);
+}
+
+.ns-github-install-title {
+	font-family: var(--ns-font-display);
+	font-size: 18px;
+	font-weight: 700;
+	color: var(--ns-text);
+	margin-bottom: var(--ns-space-sm);
+}
+
+.ns-github-install-desc {
+	font-size: 13px;
+	color: var(--ns-text-muted);
+	margin-bottom: var(--ns-space-md);
+}
+
+.ns-github-input-row {
+	display: flex;
+	gap: var(--ns-space-sm);
+	max-width: 500px;
+	margin: 0 auto;
+}
+
+.ns-github-input-row .ns-search-input {
+	max-width: none;
+	flex: 1;
+	padding-left: var(--ns-space-md);
+}
+
+/* ============================================================
+   Empty State
+   ============================================================ */
+
+.ns-empty-state {
+	text-align: center;
+	padding: var(--ns-space-3xl) var(--ns-space-xl);
+}
+
+.ns-empty-icon {
+	font-size: 48px;
+	margin-bottom: var(--ns-space-md);
+}
+
+.ns-empty-title {
+	font-family: var(--ns-font-display);
+	font-size: 24px;
+	font-weight: 700;
+	color: var(--ns-text);
+	margin-bottom: var(--ns-space-sm);
+}
+
+.ns-empty-desc {
+	font-size: 15px;
+	color: var(--ns-text-secondary);
+	line-height: 1.7;
+	margin-bottom: var(--ns-space-lg);
+	max-width: 400px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+/* ============================================================
+   Skeleton Loading
+   ============================================================ */
+
+.ns-skeleton {
+	background: var(--ns-border);
+	border-radius: var(--ns-radius-md);
+	animation: ns-pulse 1.5s infinite;
+}
+
+@keyframes ns-pulse {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.4;
+	}
+}
+
+.ns-skeleton-card {
+	background: var(--ns-surface);
+	border-radius: var(--ns-radius-lg);
+	border: 1px solid var(--ns-border);
+	padding: var(--ns-space-lg);
+}
+
+.ns-skeleton-icon {
+	width: 48px;
+	height: 48px;
+	border-radius: var(--ns-radius-md);
+	margin-bottom: var(--ns-space-sm);
+}
+
+.ns-skeleton-title {
+	height: 16px;
+	width: 60%;
+	margin-bottom: var(--ns-space-sm);
+}
+
+.ns-skeleton-text {
+	height: 12px;
+	width: 80%;
+	margin-bottom: var(--ns-space-xs);
+}
+
+.ns-skeleton-text-short {
+	height: 12px;
+	width: 40%;
+}
+
+/* ============================================================
+   Up To Date State
+   ============================================================ */
+
+.ns-up-to-date {
+	text-align: center;
+	padding: var(--ns-space-3xl) var(--ns-space-xl);
+}
+
+.ns-checkmark {
+	width: 64px;
+	height: 64px;
+	border-radius: 50%;
+	background: var(--ns-verified-light);
+	color: var(--ns-verified);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 32px;
+	margin-bottom: var(--ns-space-md);
+	animation: ns-scale-in var(--ns-duration-long) var(--ns-ease-enter);
+}
+
+@keyframes ns-scale-in {
+	0% {
+		transform: scale(0);
+		opacity: 0;
+	}
+	60% {
+		transform: scale(1.1);
+	}
+	100% {
+		transform: scale(1);
+		opacity: 1;
+	}
+}
+
+.ns-up-to-date-title {
+	font-family: var(--ns-font-display);
+	font-size: 24px;
+	font-weight: 700;
+	color: var(--ns-text);
+	margin-bottom: var(--ns-space-sm);
+}
+
+.ns-up-to-date-desc {
+	font-size: 15px;
+	color: var(--ns-text-secondary);
+}
+
+/* ============================================================
+   Installed App Row
+   ============================================================ */
+
+.ns-installed-list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ns-space-sm);
+}
+
+.ns-installed-row {
+	display: flex;
+	align-items: center;
+	gap: var(--ns-space-md);
+	padding: var(--ns-space-md) var(--ns-space-lg);
+	background: var(--ns-surface);
+	border: 1px solid var(--ns-border);
+	border-radius: var(--ns-radius-lg);
+}
+
+.ns-installed-row-icon {
+	width: 48px;
+	height: 48px;
+	border-radius: var(--ns-radius-md);
+	background: var(--ns-primary-light);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 24px;
+	flex-shrink: 0;
+}
+
+.ns-installed-row-info {
+	flex: 1;
+	min-width: 0;
+}
+
+.ns-installed-row-name {
+	font-size: 15px;
+	font-weight: 700;
+	color: var(--ns-text);
+}
+
+.ns-installed-row-version {
+	font-family: var(--ns-font-mono);
+	font-size: 13px;
+	color: var(--ns-text-muted);
+}
+
+.ns-installed-row-actions {
+	display: flex;
+	gap: var(--ns-space-sm);
+	flex-shrink: 0;
+}
+
+.ns-bench-only-row {
+	opacity: 0.8;
+}
+
+.ns-bench-label {
+	display: inline-block;
+	font-size: 10px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	padding: 1px 6px;
+	border-radius: var(--ns-radius-sm);
+	background: var(--ns-bg);
+	color: var(--ns-text-muted);
+	border: 1px solid var(--ns-border);
+	margin-left: var(--ns-space-xs);
+	vertical-align: middle;
+}
+
+/* ============================================================
+   Utilities
+   ============================================================ */
+
+.ns-divider {
+	border: none;
+	border-top: 1px solid var(--ns-border);
+	margin: var(--ns-space-xl) 0;
+}
+
+.ns-mb-lg {
+	margin-bottom: var(--ns-space-lg);
+}
+.ns-mb-xl {
+	margin-bottom: var(--ns-space-xl);
+}
+.ns-mt-lg {
+	margin-top: var(--ns-space-lg);
+}
+
+/* ============================================================
+   App Bundles
+   ============================================================ */
+
+.ns-bundles-section {
+	margin-bottom: var(--ns-space-xl);
+}
+
+.ns-bundles-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+	gap: var(--ns-space-md);
+}
+
+.ns-bundle-card {
+	background: var(--ns-surface);
+	border-radius: var(--ns-radius-lg);
+	box-shadow: var(--ns-shadow-sm);
+	padding: var(--ns-space-lg);
+	transition:
+		box-shadow var(--ns-duration-short) var(--ns-ease-move),
+		transform var(--ns-duration-short) var(--ns-ease-move);
+	display: flex;
+	flex-direction: column;
+}
+
+.ns-bundle-card:hover {
+	box-shadow: var(--ns-shadow-md);
+	transform: translateY(-2px);
+}
+
+.ns-bundle-header {
+	display: flex;
+	align-items: center;
+	gap: var(--ns-space-md);
+	margin-bottom: var(--ns-space-sm);
+}
+
+.ns-bundle-icon {
+	width: 48px;
+	height: 48px;
+	border-radius: var(--ns-radius-md);
+	background: var(--ns-primary-light);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 24px;
+	flex-shrink: 0;
+}
+
+.ns-bundle-title {
+	font-family: var(--ns-font-body);
+	font-weight: 700;
+	font-size: 18px;
+	color: var(--ns-text);
+	line-height: 1.3;
+}
+
+.ns-bundle-category {
+	font-size: 13px;
+	color: var(--ns-text-secondary);
+}
+
+.ns-bundle-desc {
+	font-size: 14px;
+	color: var(--ns-text-secondary);
+	margin-bottom: var(--ns-space-md);
+	line-height: 1.5;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.ns-bundle-apps {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ns-space-xs);
+	margin-bottom: var(--ns-space-md);
+}
+
+.ns-bundle-app {
+	display: flex;
+	align-items: center;
+	gap: var(--ns-space-sm);
+	padding: var(--ns-space-xs) var(--ns-space-sm);
+	border-radius: var(--ns-radius-sm);
+	font-size: 14px;
+	color: var(--ns-text);
+}
+
+.ns-bundle-app-icon {
+	font-size: 16px;
+	flex-shrink: 0;
+}
+
+.ns-bundle-app-name {
+	flex: 1;
+	min-width: 0;
+}
+
+.ns-bundle-app-status {
+	flex-shrink: 0;
+	font-size: 13px;
+}
+
+.ns-bundle-app-status.installed {
+	color: var(--ns-verified);
+	font-weight: 600;
+}
+
+.ns-bundle-app-status.not-installed {
+	color: var(--ns-text-muted);
+}
+
+.ns-bundle-footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: auto;
+	padding-top: var(--ns-space-sm);
+}
+
+.ns-bundle-count {
+	font-size: 13px;
+	color: var(--ns-text-muted);
+}
+
+/* ============================================================
+   Star Rating
+   ============================================================ */
+
+.ns-stars {
+	display: inline-flex;
+	gap: 2px;
+}
+
+.ns-star {
+	color: var(--ns-border);
+	font-size: 16px;
+	cursor: default;
+}
+
+.ns-star.filled {
+	color: #d97706;
+}
+
+.ns-star-input {
+	color: var(--ns-border);
+	font-size: 24px;
+	cursor: pointer;
+	transition: color var(--ns-duration-micro) var(--ns-ease-move);
+}
+
+.ns-star-input:hover,
+.ns-star-input.filled {
+	color: #d97706;
+}
+
+.ns-rating-large {
+	font-size: 28px;
+	font-weight: 700;
+	color: #d97706;
+}
+
+.ns-review-count {
+	font-size: 13px;
+	color: var(--ns-text-muted);
+}
+
+.ns-detail-rating-inline {
+	display: flex;
+	align-items: center;
+	gap: var(--ns-space-sm);
+	margin-bottom: var(--ns-space-md);
+}
+
+/* ============================================================
+   Review Cards
+   ============================================================ */
+
+.ns-reviews-section {
+	margin-top: var(--ns-space-lg);
+	margin-bottom: var(--ns-space-lg);
+}
+
+.ns-review-card {
+	background: var(--ns-surface);
+	border-radius: var(--ns-radius-md);
+	padding: var(--ns-space-md);
+	margin-bottom: var(--ns-space-sm);
+	border: 1px solid var(--ns-border);
+}
+
+.ns-review-header {
+	display: flex;
+	align-items: center;
+	gap: var(--ns-space-sm);
+	margin-bottom: var(--ns-space-xs);
+}
+
+.ns-review-author {
+	font-size: 13px;
+	color: var(--ns-text-secondary);
+}
+
+.ns-review-date {
+	font-size: 11px;
+	color: var(--ns-text-muted);
+}
+
+.ns-review-title {
+	font-weight: 600;
+	margin-bottom: var(--ns-space-xs);
+}
+
+.ns-review-body {
+	font-size: 14px;
+	color: var(--ns-text);
+	line-height: 1.6;
+	display: -webkit-box;
+	-webkit-line-clamp: 4;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.ns-dev-response {
+	margin-top: var(--ns-space-sm);
+	padding: var(--ns-space-sm) var(--ns-space-md);
+	background: var(--ns-primary-light);
+	border-radius: var(--ns-radius-sm);
+}
+
+.ns-dev-response-label {
+	font-size: 11px;
+	font-weight: 600;
+	color: var(--ns-primary);
+	text-transform: uppercase;
+	margin-bottom: var(--ns-space-2xs);
+}
+
+/* ============================================================
+   Review Form
+   ============================================================ */
+
+.ns-review-form {
+	margin-top: var(--ns-space-md);
+	padding: var(--ns-space-md);
+	background: var(--ns-bg);
+	border-radius: var(--ns-radius-md);
+}
+
+.ns-review-form input,
+.ns-review-form textarea {
+	width: 100%;
+	padding: var(--ns-space-sm);
+	border: 1px solid var(--ns-border);
+	border-radius: var(--ns-radius-md);
+	font-size: 14px;
+	font-family: var(--ns-font-body);
+	margin-bottom: var(--ns-space-sm);
+	background: var(--ns-surface);
+	color: var(--ns-text);
+}
+
+.ns-review-form textarea {
+	resize: vertical;
+	min-height: 80px;
+}
+
+.ns-review-form input:focus,
+.ns-review-form textarea:focus {
+	outline: none;
+	border-color: var(--ns-primary);
+	box-shadow: 0 0 0 3px var(--ns-primary-light);
+}
+
+/* ============================================================
+   Health Badge
+   ============================================================ */
+
+.ns-health-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 11px;
+	font-weight: 600;
+	padding: 2px 8px;
+	border-radius: var(--ns-radius-full);
+	vertical-align: middle;
+	margin-left: var(--ns-space-xs);
+}
+
+.ns-health-green {
+	background: var(--ns-verified-light);
+	color: var(--ns-verified);
+}
+
+.ns-health-yellow {
+	background: var(--ns-community-light);
+	color: var(--ns-community);
+}
+
+.ns-health-red {
+	background: var(--ns-error-light);
+	color: var(--ns-error);
+}
+
+/* ============================================================
+   Screenshot Carousel
+   ============================================================ */
+
+.ns-screenshots {
+	margin: var(--ns-space-md) 0;
+	position: relative;
+}
+
+.ns-screenshot-main {
+	width: 100%;
+	max-height: 400px;
+	object-fit: contain;
+	border-radius: var(--ns-radius-lg);
+	background: var(--ns-bg);
+}
+
+.ns-screenshot-thumbs {
+	display: flex;
+	gap: var(--ns-space-xs);
+	margin-top: var(--ns-space-sm);
+	overflow-x: auto;
+}
+
+.ns-screenshot-thumb {
+	height: 64px;
+	border-radius: var(--ns-radius-sm);
+	cursor: pointer;
+	border: 2px solid transparent;
+	transition: border-color var(--ns-duration-short) var(--ns-ease-move);
+}
+
+.ns-screenshot-thumb.active {
+	border-color: var(--ns-primary);
+}
+
+.ns-screenshot-thumb:hover {
+	border-color: var(--ns-primary-hover);
+}
+
+/* ============================================================
+   Changelog Feed
+   ============================================================ */
+
+.ns-changelog-section {
+	margin-bottom: var(--ns-space-xl);
+}
+
+.ns-changelog-entry {
+	display: flex;
+	align-items: center;
+	gap: var(--ns-space-md);
+	padding: var(--ns-space-sm) 0;
+	border-bottom: 1px solid var(--ns-border);
+}
+
+.ns-changelog-entry:last-child {
+	border-bottom: none;
+}
+
+.ns-changelog-icon {
+	font-size: 32px;
+	flex-shrink: 0;
+}
+
+.ns-changelog-info {
+	flex: 1;
+	min-width: 0;
+}
+
+.ns-changelog-app {
+	font-weight: 600;
+}
+
+.ns-changelog-version {
+	font-family: var(--ns-font-mono);
+	font-size: 12px;
+	background: var(--ns-primary-light);
+	color: var(--ns-primary);
+	padding: 1px 6px;
+	border-radius: var(--ns-radius-full);
+	margin-left: var(--ns-space-xs);
+}
+
+.ns-changelog-date {
+	font-size: 11px;
+	color: var(--ns-text-muted);
+	margin-left: var(--ns-space-sm);
+}
+
+.ns-changelog-notes {
+	font-size: 13px;
+	color: var(--ns-text-secondary);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	margin-top: var(--ns-space-2xs);
+}
+
+/* ============================================================
+   Recommendation Label
+   ============================================================ */
+
+.ns-recommended-label {
+	font-size: 11px;
+	color: var(--ns-primary);
+	margin-bottom: 2px;
+	font-weight: 600;
+}
+
+.ns-recommendations-section {
+	margin-bottom: var(--ns-space-xl);
+}
+
+/* ============================================================
+   Update Cards
+   ============================================================ */
+
+.ns-update-card {
+	display: flex;
+	align-items: center;
+	gap: var(--ns-space-md);
+	padding: var(--ns-space-md);
+	background: var(--ns-surface);
+	border-radius: var(--ns-radius-lg);
+	margin-bottom: var(--ns-space-sm);
+	box-shadow: var(--ns-shadow-sm);
+}
+
+.ns-update-icon {
+	font-size: 40px;
+	flex-shrink: 0;
+}
+
+.ns-update-info {
+	flex: 1;
+	min-width: 0;
+}
+
+.ns-update-name {
+	font-weight: 600;
+	font-size: 16px;
+	color: var(--ns-text);
+}
+
+.ns-update-versions {
+	font-size: 13px;
+	color: var(--ns-text-secondary);
+}
+
+.ns-update-version-arrow {
+	color: var(--ns-primary);
+	margin: 0 4px;
+	font-weight: 700;
+}
+
+.ns-update-notes {
+	font-size: 13px;
+	color: var(--ns-text-muted);
+	margin-top: var(--ns-space-xs);
+	line-height: 1.5;
+	white-space: pre-line;
+}
+
+.ns-update-notes-collapsed {
+	display: none;
+}
+
+.ns-update-notes-toggle {
+	font-size: 13px;
+	background: none;
+	border: none;
+	padding: 0;
+	cursor: pointer;
+	margin-top: var(--ns-space-2xs);
+}
+
+/* ============================================================
+   Tab Badge (update count)
+   ============================================================ */
+
+.ns-tab-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 5px;
+	border-radius: var(--ns-radius-full);
+	background: var(--ns-primary);
+	color: #ffffff;
+	font-size: 10px;
+	font-weight: 700;
+	margin-left: 4px;
+	vertical-align: middle;
+}
+
+/* ============================================================
+   Pricing Badge
+   ============================================================ */
+
+.ns-price-badge {
+	font-family: var(--ns-font-mono);
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--ns-primary);
+	background: var(--ns-primary-light);
+	padding: 2px 8px;
+	border-radius: var(--ns-radius-full);
+}
+
+.ns-price-free {
+	color: var(--ns-verified);
+	background: var(--ns-verified-light);
+}
+
+/* ============================================================
+   License Status
+   ============================================================ */
+
+.ns-license-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 11px;
+	font-weight: 600;
+	padding: 2px 8px;
+	border-radius: var(--ns-radius-full);
+}
+
+.ns-license-active {
+	background: var(--ns-verified-light);
+	color: var(--ns-verified);
+}
+
+.ns-license-expired {
+	background: var(--ns-community-light);
+	color: var(--ns-community);
+}
+
+/* ============================================================
+   Buy Button
+   ============================================================ */
+
+.ns-btn-buy {
+	background: var(--ns-primary);
+	color: white;
+	font-weight: 600;
+}
+
+.ns-btn-buy:hover {
+	background: var(--ns-primary-hover);
+}
+
+/* ============================================================
+   License Key Input
+   ============================================================ */
+
+.ns-detail-license {
+	margin-bottom: var(--ns-space-md);
+}
+
+.ns-license-input {
+	display: flex;
+	gap: var(--ns-space-sm);
+	margin-top: var(--ns-space-sm);
+}
+
+.ns-license-input input {
+	flex: 1;
+	padding: var(--ns-space-xs) var(--ns-space-sm);
+	border: 1px solid var(--ns-border);
+	border-radius: var(--ns-radius-md);
+	font-family: var(--ns-font-mono);
+	font-size: 13px;
+	background: var(--ns-surface);
+	color: var(--ns-text);
+}
+
+.ns-license-input input:focus {
+	outline: none;
+	border-color: var(--ns-primary);
+	box-shadow: 0 0 0 3px var(--ns-primary-light);
+}
+
+/* ============================================================
+   Featured Label
+   ============================================================ */
+
+.ns-featured-label {
+	font-size: 11px;
+	color: #d97706;
+	font-weight: 600;
+}
+
+/* ============================================================
+   Spotlight Card
+   ============================================================ */
+
+.ns-spotlight-card {
+	background: linear-gradient(135deg, var(--ns-primary-light), var(--ns-surface));
+	border-radius: var(--ns-radius-lg);
+	padding: var(--ns-space-lg);
+	margin-bottom: var(--ns-space-xl);
+}
+
+.ns-spotlight-title {
+	font-size: 18px;
+	font-weight: 700;
+	color: var(--ns-text);
+}
+
+.ns-spotlight-desc {
+	font-size: 14px;
+	color: var(--ns-text-secondary);
+	margin-top: var(--ns-space-xs);
+}
+
+.ns-spotlight-developer {
+	font-size: 13px;
+	color: var(--ns-text-muted);
+	margin-top: var(--ns-space-sm);
+}
+
+/* Demo Card */
+.ns-demo-card {
+	background: var(--ns-bg);
+	border: 1px dashed var(--ns-border);
+	border-radius: var(--ns-radius-lg);
+	padding: var(--ns-space-md);
+	margin: var(--ns-space-md) 0;
+}
+.ns-demo-header {
+	display: flex;
+	align-items: center;
+	gap: var(--ns-space-sm);
+	margin-bottom: var(--ns-space-sm);
+}
+.ns-demo-icon {
+	font-size: 20px;
+}
+.ns-demo-title {
+	font-weight: 700;
+	font-size: 15px;
+	color: var(--ns-text);
+}
+.ns-demo-url {
+	font-family: var(--ns-font-mono);
+	font-size: 13px;
+	color: var(--ns-primary);
+	margin-bottom: var(--ns-space-xs);
+}
+.ns-demo-credentials {
+	font-size: 13px;
+	color: var(--ns-text-secondary);
+	margin-bottom: var(--ns-space-xs);
+}
+.ns-demo-credentials code {
+	font-family: var(--ns-font-mono);
+	background: var(--ns-surface);
+	padding: 1px 4px;
+	border-radius: var(--ns-radius-sm);
+}
+.ns-demo-notes {
+	font-size: 13px;
+	color: var(--ns-text-muted);
+	font-style: italic;
+	margin-bottom: var(--ns-space-sm);
+}
+.ns-demo-btn {
+	display: inline-block;
+	margin-top: var(--ns-space-sm);
+}
+
+/* Pre-flight Checks */
+.ns-preflight-check {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--ns-space-sm);
+	padding: var(--ns-space-sm) var(--ns-space-md);
+	border-radius: var(--ns-radius-sm);
+	margin-bottom: var(--ns-space-xs);
+	font-size: 14px;
+}
+.ns-preflight-check.pass {
+	color: var(--ns-verified);
+	background: var(--ns-verified-light);
+}
+.ns-preflight-check.warn {
+	color: var(--ns-community);
+	background: var(--ns-community-light);
+}
+.ns-preflight-check.fail {
+	color: var(--ns-error);
+	background: var(--ns-error-light);
+}
+.ns-preflight-icon {
+	font-size: 16px;
+	flex-shrink: 0;
+	line-height: 1.4;
+}
+.ns-preflight-name {
+	font-weight: 600;
+}
+.ns-preflight-message {
+	color: var(--ns-text-secondary);
+}
+.ns-preflight-check.pass .ns-preflight-message {
+	color: var(--ns-verified);
+}
+.ns-preflight-check.warn .ns-preflight-message {
+	color: var(--ns-community);
+}
+.ns-preflight-check.fail .ns-preflight-message {
+	color: var(--ns-error);
+}
+.ns-preflight-detail {
+	font-size: 12px;
+	color: var(--ns-text-muted);
+	margin-top: 2px;
+}
+.ns-preflight-summary {
+	margin-top: var(--ns-space-md);
+	padding: var(--ns-space-sm) var(--ns-space-md);
+	border-radius: var(--ns-radius-md);
+	font-weight: 600;
+	font-size: 14px;
+	text-align: center;
+}
+.ns-preflight-summary.passed {
+	color: var(--ns-verified);
+	background: var(--ns-verified-light);
+}
+.ns-preflight-summary.failed {
+	color: var(--ns-error);
+	background: var(--ns-error-light);
+}
+
+/* Stage-based progress */
+.ns-install-stages {
+	list-style: none;
+	padding: 0;
+	margin: var(--ns-space-md) 0;
+}
+.ns-install-stage {
+	display: flex;
+	align-items: center;
+	gap: var(--ns-space-sm);
+	padding: var(--ns-space-xs) 0;
+	font-size: 14px;
+	color: var(--ns-text-muted);
+}
+.ns-install-stage.completed {
+	color: var(--ns-verified);
+}
+.ns-install-stage.current {
+	color: var(--ns-text);
+	font-weight: 600;
+}
+.ns-stage-dot {
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	flex-shrink: 0;
+}
+.ns-stage-dot.completed {
+	background: var(--ns-verified);
+}
+.ns-stage-dot.current {
+	background: var(--ns-primary);
+	animation: ns-pulse 1.5s ease-in-out infinite;
+}
+.ns-stage-dot.pending {
+	background: var(--ns-border);
+}
+@keyframes ns-pulse {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.4;
+	}
+}
+
+/* Post-flight results */
+.ns-postflight-check {
+	display: flex;
+	align-items: center;
+	gap: var(--ns-space-sm);
+	padding: var(--ns-space-xs) 0;
+	font-size: 13px;
+}
+.ns-postflight-check.pass {
+	color: var(--ns-verified);
+}
+.ns-postflight-check.fail {
+	color: var(--ns-error);
+}
+.ns-postflight-fix {
+	font-size: 12px;
+	color: var(--ns-text-muted);
+	margin-left: 20px;
+	font-style: italic;
+}
+
+/* Installed with issues */
+.ns-install-issues {
+	background: var(--ns-community-light);
+	border-radius: var(--ns-radius-md);
+	padding: var(--ns-space-md);
+	margin-top: var(--ns-space-md);
+}
+.ns-install-issues-title {
+	font-weight: 700;
+	color: var(--ns-community);
+	margin-bottom: var(--ns-space-sm);
+}
+
+/* Terminal output */
+.ns-terminal {
+	background: #1e1e1e;
+	color: #d4d4d4;
+	font-family: var(--ns-font-mono);
+	font-size: 11px;
+	line-height: 1.6;
+	padding: var(--ns-space-md);
+	border-radius: var(--ns-radius-md);
+	max-height: 300px;
+	overflow-y: auto;
+	white-space: pre-wrap;
+	word-break: break-all;
+	margin-top: var(--ns-space-sm);
+}
+.ns-btn-link {
+	font-size: 12px;
+	color: var(--ns-text-muted);
+	background: none;
+	border: none;
+	cursor: pointer;
+	text-decoration: underline;
+	padding: 0;
+}
+.ns-btn-link:hover {
+	color: var(--ns-text-secondary);
+}
+.ns-report-error-btn {
+	font-size: 13px;
+	cursor: pointer;
+}
+
+/* Letter avatar for apps without icons */
+.ns-letter-avatar {
+	width: 48px;
+	height: 48px;
+	border-radius: var(--ns-radius-lg);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 20px;
+	font-weight: 700;
+	color: white;
+	background: var(--ns-primary);
+}
+
+/* Static fallback banner */
+.ns-fallback-banner {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 16px;
+	margin-bottom: var(--ns-space-md);
+	background: var(--ns-bg-secondary, #f0f4f8);
+	border: 1px solid var(--ns-border, #d5dbe4);
+	border-radius: var(--ns-radius-md);
+	font-size: 13px;
+	color: var(--ns-text-secondary, #64748b);
+}
+
+.ns-fallback-banner-icon {
+	font-size: 16px;
+}
+
+/* Scan status badges */
+.ns-scan-badge {
+	font-size: 10px;
+	font-weight: 600;
+	padding: 1px 6px;
+	border-radius: var(--ns-radius-full);
+	margin-left: 4px;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+.ns-scan-ai {
+	background: var(--ns-verified-light);
+	color: var(--ns-verified);
+}
+.ns-scan-lint {
+	background: var(--ns-bg);
+	color: var(--ns-text-muted);
+	border: 1px solid var(--ns-border);
+}
+.ns-scan-changed {
+	background: var(--ns-community-light);
+	color: var(--ns-community);
+}
+
+/* Hide Frappe page head elements we don't need */
+.ns-app-store .page-head {
+	display: none;
+}

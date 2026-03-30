@@ -1,0 +1,101 @@
+{
+  "actions": [],
+  "autoname": "format:{app_name}-{site}",
+  "creation": "2026-03-22 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "app_name",
+    "site",
+    "installed_version",
+    "install_date",
+    "source",
+    "source_url",
+    "latest_available",
+    "update_available",
+    "health_status",
+    "last_health_check"
+  ],
+  "fields": [
+    {
+      "fieldname": "app_name",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "App Name",
+      "reqd": 1
+    },
+    {
+      "fieldname": "site",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Site",
+      "reqd": 1
+    },
+    {
+      "fieldname": "installed_version",
+      "fieldtype": "Data",
+      "label": "Installed Version"
+    },
+    {
+      "default": "Now",
+      "fieldname": "install_date",
+      "fieldtype": "Datetime",
+      "label": "Install Date"
+    },
+    {
+      "fieldname": "source",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Source",
+      "options": "Registry\nGitHub URL"
+    },
+    {
+      "fieldname": "source_url",
+      "fieldtype": "Data",
+      "label": "Source URL"
+    },
+    {
+      "fieldname": "latest_available",
+      "fieldtype": "Data",
+      "label": "Latest Available"
+    },
+    {
+      "fieldname": "update_available",
+      "fieldtype": "Check",
+      "label": "Update Available",
+      "read_only": 1
+    },
+    {
+      "default": "Healthy",
+      "fieldname": "health_status",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Health Status",
+      "options": "Healthy\nWarning\nError"
+    },
+    {
+      "fieldname": "last_health_check",
+      "fieldtype": "Datetime",
+      "label": "Last Health Check"
+    }
+  ],
+  "index_web_pages_for_search": 0,
+  "links": [],
+  "modified": "2026-03-22 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Nextstar Apps Store",
+  "name": "Installed App Record",
+  "naming_rule": "Expression",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "read": 1,
+      "role": "System Manager",
+      "write": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

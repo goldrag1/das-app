@@ -1,0 +1,118 @@
+{
+  "actions": [],
+  "autoname": "hash",
+  "creation": "2026-03-22 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "app_name",
+    "site",
+    "operation",
+    "status",
+    "source_url",
+    "from_version",
+    "to_version",
+    "started_at",
+    "completed_at",
+    "error_message",
+    "terminal_output",
+    "safety_scan_result",
+    "backup_created"
+  ],
+  "fields": [
+    {
+      "fieldname": "app_name",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "App Name",
+      "reqd": 1
+    },
+    {
+      "fieldname": "site",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Site",
+      "reqd": 1
+    },
+    {
+      "fieldname": "operation",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Operation",
+      "options": "Install\nUpdate\nUninstall",
+      "reqd": 1
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Status",
+      "options": "Queued\nDownloading\nScanning\nInstalling\nMigrating\nComplete\nFailed",
+      "reqd": 1
+    },
+    {
+      "fieldname": "source_url",
+      "fieldtype": "Data",
+      "label": "Source URL"
+    },
+    {
+      "fieldname": "from_version",
+      "fieldtype": "Data",
+      "label": "From Version"
+    },
+    {
+      "fieldname": "to_version",
+      "fieldtype": "Data",
+      "label": "To Version"
+    },
+    {
+      "fieldname": "started_at",
+      "fieldtype": "Datetime",
+      "label": "Started At"
+    },
+    {
+      "fieldname": "completed_at",
+      "fieldtype": "Datetime",
+      "label": "Completed At"
+    },
+    {
+      "fieldname": "error_message",
+      "fieldtype": "Long Text",
+      "label": "Error Message"
+    },
+    {
+      "fieldname": "terminal_output",
+      "fieldtype": "Long Text",
+      "label": "Terminal Output"
+    },
+    {
+      "fieldname": "safety_scan_result",
+      "fieldtype": "JSON",
+      "label": "Safety Scan Result"
+    },
+    {
+      "fieldname": "backup_created",
+      "fieldtype": "Check",
+      "label": "Backup Created"
+    }
+  ],
+  "index_web_pages_for_search": 0,
+  "links": [],
+  "modified": "2026-03-23 10:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Nextstar Apps Store",
+  "name": "App Install Log",
+  "naming_rule": "Random",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "read": 1,
+      "role": "System Manager",
+      "write": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

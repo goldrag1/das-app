@@ -1,0 +1,124 @@
+{
+  "actions": [],
+  "allow_rename": 0,
+  "creation": "2026-03-22 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "registry_section",
+    "registry_url",
+    "registry_api_key",
+    "column_break_registry",
+    "auto_check_updates",
+    "update_check_frequency",
+    "last_registry_sync",
+    "telemetry_section",
+    "enable_telemetry",
+    "error_reporting_section",
+    "auto_report_errors",
+    "system_section",
+    "bench_path",
+    "instance_uuid"
+  ],
+  "fields": [
+    {
+      "fieldname": "registry_section",
+      "fieldtype": "Section Break",
+      "label": "Registry"
+    },
+    {
+      "fieldname": "registry_url",
+      "fieldtype": "Data",
+      "label": "Registry URL"
+    },
+    {
+      "fieldname": "registry_api_key",
+      "fieldtype": "Password",
+      "label": "Registry API Key"
+    },
+    {
+      "fieldname": "column_break_registry",
+      "fieldtype": "Column Break"
+    },
+    {
+      "default": "1",
+      "fieldname": "auto_check_updates",
+      "fieldtype": "Check",
+      "label": "Auto Check Updates"
+    },
+    {
+      "default": "Daily",
+      "fieldname": "update_check_frequency",
+      "fieldtype": "Select",
+      "label": "Update Check Frequency",
+      "options": "Daily\nWeekly"
+    },
+    {
+      "fieldname": "last_registry_sync",
+      "fieldtype": "Datetime",
+      "label": "Last Registry Sync",
+      "read_only": 1
+    },
+    {
+      "fieldname": "telemetry_section",
+      "fieldtype": "Section Break",
+      "label": "Telemetry"
+    },
+    {
+      "default": "0",
+      "description": "Send anonymous health data to the registry to help app developers improve quality.",
+      "fieldname": "enable_telemetry",
+      "fieldtype": "Check",
+      "label": "Enable Telemetry"
+    },
+    {
+      "fieldname": "error_reporting_section",
+      "fieldtype": "Section Break",
+      "label": "Error Reporting"
+    },
+    {
+      "default": "1",
+      "description": "Automatically report install errors to app developers via the registry.",
+      "fieldname": "auto_report_errors",
+      "fieldtype": "Check",
+      "label": "Auto Report Install Errors"
+    },
+    {
+      "fieldname": "system_section",
+      "fieldtype": "Section Break",
+      "label": "System"
+    },
+    {
+      "fieldname": "bench_path",
+      "fieldtype": "Data",
+      "label": "Bench Path",
+      "read_only": 1
+    },
+    {
+      "fieldname": "instance_uuid",
+      "fieldtype": "Data",
+      "hidden": 1,
+      "label": "Instance UUID",
+      "read_only": 1
+    }
+  ],
+  "index_web_pages_for_search": 0,
+  "issingle": 1,
+  "links": [],
+  "modified": "2026-03-23 10:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Nextstar Apps Store",
+  "name": "App Store Settings",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "read": 1,
+      "role": "System Manager",
+      "write": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "track_changes": 1
+}
